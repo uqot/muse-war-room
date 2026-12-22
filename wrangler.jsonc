@@ -26,8 +26,8 @@
     "DEFAULT_ROOM_ID": "main",
     "ALLOWED_ROOMS": "main",
     "DEFAULT_MUSE_A_NAME": "Muse A",
-    "DEFAULT_MUSE_A_ROLE": "Koordinator utama / arsitektur & integrasi",
+    "DEFAULT_MUSE_A_ROLE": "Koordinasi utama / arsitektur dan integrasi",
     "DEFAULT_MUSE_B_NAME": "Muse B",
-    "DEFAULT_MUSE_B_ROLE": "Riset mendalam / tantangan & peninjauan"
+    "DEFAULT_MUSE_B_ROLE": "Riset mendalam / tantangan dan peninjauan"
   }
 }
