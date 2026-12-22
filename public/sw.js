@@ -10,7 +10,7 @@
  * posts SKIP_WAITING when the user accepts — never force-refresh.
  * Bump CACHE_VERSION together with the asset ?v= version on each deploy.
  */
-const CACHE_VERSION = '20261222e';
+const CACHE_VERSION = '20261222id';
 const CACHE_NAME = `muse-amigos-v${CACHE_VERSION}`;
 const CORE_ASSETS = [
   '/',

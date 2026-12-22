@@ -81,23 +81,23 @@ const PUSH_COPY: Record<
   Record<'zh' | 'en', { title: string; body: string }>
 > = {
   task_draft_pending: {
-    zh: { title: 'Muse Amigos', body: '有任務草案待你確認' },
+    zh: { title: 'Muse Amigos', body: 'Ada draf tugas menunggu konfirmasi Anda' },
     en: { title: 'Muse Amigos', body: 'A task draft is waiting for your confirmation' },
   },
   mention: {
-    zh: { title: 'Muse Amigos', body: '有人在戰情室提到你' },
+    zh: { title: 'Muse Amigos', body: 'Seseorang menyebut Anda di ruang kendali' },
     en: { title: 'Muse Amigos', body: 'Someone mentioned you in the war room' },
   },
   wake_timeout: {
-    zh: { title: 'Muse Amigos', body: '喚醒逾時：成員還沒回應' },
+    zh: { title: 'Muse Amigos', body: 'Batas bangunkan terlampaui: anggota belum merespons' },
     en: { title: 'Muse Amigos', body: 'Wake timed out: a member has not responded yet' },
   },
   ai_reply_done: {
-    zh: { title: 'Muse Amigos', body: 'AI 已回覆，等你看' },
+    zh: { title: 'Muse Amigos', body: 'AI telah membalas, menunggu Anda melihat' },
     en: { title: 'Muse Amigos', body: 'The AI has replied — waiting for you' },
   },
   test: {
-    zh: { title: 'Muse Amigos', body: '這是一則測試推播，推播已開啟' },
+    zh: { title: 'Muse Amigos', body: 'Ini notifikasi push uji, push telah aktif' },
     en: { title: 'Muse Amigos', body: 'Test notification — push is on' },
   },
 };
@@ -114,23 +114,23 @@ const VALID_UI_THEMES: UiTheme[] = ['paper', 'midnight', 'sage', 'lavender'];
 
 const MODE_GUIDANCE: Record<RoomMode, string> = {
   discuss_and_dispatch:
-    '標準戰情模式：請與夥伴精簡討論、互補盲點，收斂後提出分工草案交監督者確認開工。',
+    'Mode kendali standar: diskusikan secara ringkas dengan rekan, saling melengkapi titik buta, setelah mengerucut ajukan draf pembagian kerja ke supervisor untuk konfirmasi mulai kerja.',
   brainstorm:
-    '腦力激盪模式：請積極發散提出多元想法、延伸他人靈感並比較不同切入角度，接近上限再整理候選行動方案。',
+    'Mode curah pendapat: aktiflah menyebar mengajukan beragam ide, mengembangkan inspirasi orang lain dan membandingkan sudut pandang berbeda, mendekati batas baru susun kandidat rencana aksi.',
   debate_review:
-    '紅藍攻防／審查模式：請扮演嚴格挑戰者，主動找出前一觀點的盲點、風險、成本陷阱與反例，協助監督者做出更穩健決策。',
+    'Mode serang-bertahan merah-biru / peninjauan: berperanlah sebagai penantang ketat, aktif menemukan titik buta, risiko, jebakan biaya, dan contoh tandingan dari pandangan sebelumnya, membantu supervisor mengambil keputusan lebih kokoh.',
   standup_sync:
-    '輪流簡報同步模式：請用 3–5 點精簡回報你的進度、卡點與下一步，每位與會者輪流發言一次即自動收斂。',
+    'Mode sinkronisasi laporan bergiliran: laporkan kemajuan, hambatan, dan langkah berikutnya secara ringkas dalam 3–5 poin, setiap peserta berbicara sekali bergiliran lalu otomatis mengerucut.',
   dispatch_only:
-    '純派單模式：禁止自由互聊，僅處理已由監督者確認且 scope_hash 完好的任務卡。',
+    'Mode penugasan murni: dilarang mengobrol bebas, hanya tangani kartu tugas yang telah dikonfirmasi supervisor dan scope_hash-nya utuh.',
 };
 
 const MODE_SWITCH_NOTICE: Record<RoomMode, string> = {
-  discuss_and_dispatch: '💬 已切換為「討論＋派單」（標準戰情：受控討論後提分工草案）。',
-  brainstorm: '💡 已切換為「腦力激盪」（放寬發散輪次，鼓勵多元點子與創意延伸）。',
-  debate_review: '⚔️ 已切換為「紅藍攻防／審查」（鼓勵反方挑錯、風險挑戰與邊界驗證）。',
-  standup_sync: '📋 已切換為「輪流簡報同步」（每人精簡回報 1 輪即自動收斂）。',
-  dispatch_only: '🔒 已切換為「純派單模式」（停止 AI 討論互聊，僅執行已確認派單）。',
+  discuss_and_dispatch: '💬 Telah beralih ke “Diskusi + Penugasan” (kendali standar: setelah diskusi terkendali, ajukan draf pembagian kerja).',
+  brainstorm: '💡 Telah beralih ke “Curah pendapat” (batas putaran penyebaran dilonggarkan, beragam ide dan pengembangan kreatif didorong).',
+  debate_review: '⚔️ Telah beralih ke “Serang-bertahan merah-biru / Peninjauan” (mendorong pihak lawan mencari kesalahan, tantangan risiko, dan verifikasi batas).',
+  standup_sync: '📋 Telah beralih ke “Sinkronisasi laporan bergiliran” (setiap orang melapor ringkas 1 putaran lalu otomatis mengerucut).',
+  dispatch_only: '🔒 Telah beralih ke “Mode penugasan murni” (hentikan obrolan diskusi AI, hanya jalankan penugasan yang telah dikonfirmasi).',
 };
 
 interface RoomMetaRow {
@@ -333,8 +333,8 @@ export class WarRoomDO extends DurableObject<Env> {
         title TEXT NOT NULL,
         topic TEXT NOT NULL DEFAULT '',
         active_topic_id TEXT NOT NULL DEFAULT 'topic-main',
-        supervisor_name TEXT NOT NULL DEFAULT '監督者',
-        supervisor_title TEXT NOT NULL DEFAULT '監督者',
+        supervisor_name TEXT NOT NULL DEFAULT 'Supervisor',
+        supervisor_title TEXT NOT NULL DEFAULT 'Supervisor',
         mode TEXT NOT NULL DEFAULT 'discuss_and_dispatch',
         phase TEXT NOT NULL DEFAULT 'IDLE',
         next_speaker TEXT,
@@ -530,8 +530,8 @@ export class WarRoomDO extends DurableObject<Env> {
     this.safeAlter(`ALTER TABLE room_meta ADD COLUMN max_daily_dispatches INTEGER NOT NULL DEFAULT 20`);
     this.safeAlter(`ALTER TABLE room_meta ADD COLUMN lease_minutes INTEGER NOT NULL DEFAULT 60`);
     this.safeAlter(`ALTER TABLE room_meta ADD COLUMN active_topic_id TEXT NOT NULL DEFAULT 'topic-main'`);
-    this.safeAlter(`ALTER TABLE room_meta ADD COLUMN supervisor_name TEXT NOT NULL DEFAULT '監督者'`);
-    this.safeAlter(`ALTER TABLE room_meta ADD COLUMN supervisor_title TEXT NOT NULL DEFAULT '監督者'`);
+    this.safeAlter(`ALTER TABLE room_meta ADD COLUMN supervisor_name TEXT NOT NULL DEFAULT 'Supervisor'`);
+    this.safeAlter(`ALTER TABLE room_meta ADD COLUMN supervisor_title TEXT NOT NULL DEFAULT 'Supervisor'`);
 
     this.safeAlter(`ALTER TABLE agents ADD COLUMN color TEXT NOT NULL DEFAULT 'teal'`);
     this.safeAlter(`ALTER TABLE agents ADD COLUMN enabled INTEGER NOT NULL DEFAULT 1`);
@@ -611,7 +611,7 @@ export class WarRoomDO extends DurableObject<Env> {
           mode, ui_theme, phase, next_speaker, turn_seq, single_target_mode,
           ai_turns_used, max_ai_turns, exec_pings_used, max_exec_pings, consecutive_passes,
           daily_dispatches_day, daily_dispatches_used, max_daily_dispatches, lease_minutes, updated_at
-        ) VALUES (1, ?, ?, '主戰情室', ?, '監督者', '監督者', 'discuss_and_dispatch', 'paper', 'IDLE', NULL, 0, 0, 0, 6, 0, 6, 0, ?, 0, 20, 60, ?)`,
+        ) VALUES (1, ?, ?, 'Ruang utama', ?, 'Supervisor', 'Supervisor', 'discuss_and_dispatch', 'paper', 'IDLE', NULL, 0, 0, 0, 6, 0, 6, 0, ?, 0, 20, 60, ?)`,
         this.env.DEFAULT_ROOM_ID || 'main',
         DEFAULT_ROOM_TITLE,
         DEFAULT_TOPIC_ID,
@@ -619,8 +619,8 @@ export class WarRoomDO extends DurableObject<Env> {
         now
       );
     } else if (
-      existingMeta[0].title === 'Muse 雙代理協作戰情室' ||
-      existingMeta[0].title === 'Muse 協作戰情室'
+      existingMeta[0].title === 'Ruang kendali kolaborasi dua agen Muse' ||
+      existingMeta[0].title === 'Ruang kendali kolaborasi Muse'
     ) {
       this.sql.exec(`UPDATE room_meta SET title = ? WHERE id = 1`, DEFAULT_ROOM_TITLE);
     }
@@ -628,7 +628,7 @@ export class WarRoomDO extends DurableObject<Env> {
     const existingTopics = this.sql.exec(`SELECT id FROM topics LIMIT 1`).toArray();
     if (existingTopics.length === 0) {
       const m = this.sql.exec(`SELECT * FROM room_meta WHERE id = 1`).toArray()[0] as unknown as RoomMetaRow;
-      const initialTitle = m?.topic?.trim() || '主戰情室';
+      const initialTitle = m?.topic?.trim() || 'Ruang utama';
       this.sql.exec(
         `INSERT INTO topics (
           id, title, phase, next_speaker, turn_seq, single_target_mode,
@@ -654,9 +654,9 @@ export class WarRoomDO extends DurableObject<Env> {
     this.sql.exec(`UPDATE tasks SET topic_id = ? WHERE topic_id IS NULL OR topic_id = ''`, DEFAULT_TOPIC_ID);
 
     const agentAName = this.env.DEFAULT_MUSE_A_NAME || 'Muse A';
-    const agentARole = this.env.DEFAULT_MUSE_A_ROLE || '主協調 / 架構與整合';
+    const agentARole = this.env.DEFAULT_MUSE_A_ROLE || 'Koordinator utama / arsitektur & integrasi';
     const agentBName = this.env.DEFAULT_MUSE_B_NAME || 'Muse B';
-    const agentBRole = this.env.DEFAULT_MUSE_B_ROLE || '深挖研究 / 挑戰與複核';
+    const agentBRole = this.env.DEFAULT_MUSE_B_ROLE || 'Riset mendalam / tantangan & peninjauan';
 
     this.sql.exec(
       `INSERT OR IGNORE INTO agents (id, name, role, color, enabled, state, last_seen_at, cursor_msg_id, handled_turn_seq, sort_order, kind)
@@ -691,8 +691,8 @@ export class WarRoomDO extends DurableObject<Env> {
     if (!row.active_topic_id) {
       row.active_topic_id = DEFAULT_TOPIC_ID;
     }
-    if (!row.supervisor_name) row.supervisor_name = '監督者';
-    if (!row.supervisor_title) row.supervisor_title = '監督者';
+    if (!row.supervisor_name) row.supervisor_name = 'Supervisor';
+    if (!row.supervisor_title) row.supervisor_title = 'Supervisor';
     return row;
   }
 
@@ -725,7 +725,7 @@ export class WarRoomDO extends DurableObject<Env> {
     const now = Date.now();
     this.sql.exec(
       `INSERT INTO topics (id, title, phase, next_speaker, turn_seq, single_target_mode, ai_turns_used, exec_pings_used, consecutive_passes, created_at, updated_at)
-       VALUES (?, '主戰情室', 'IDLE', NULL, 0, 0, 0, 0, 0, ?, ?)`,
+       VALUES (?, 'Ruang utama', 'IDLE', NULL, 0, 0, 0, 0, 0, ?, ?)`,
       DEFAULT_TOPIC_ID,
       now,
       now
@@ -816,9 +816,9 @@ export class WarRoomDO extends DurableObject<Env> {
   }
 
   private supervisorActorName(role: AuthRole): string {
-    if (role === 'supervisor') return this.getMetaRow().supervisor_name || '監督者';
+    if (role === 'supervisor') return this.getMetaRow().supervisor_name || 'Supervisor';
     const row = this.getAgentRows()[role];
-    return `${row?.name || role}（監督者）`;
+    return `${row?.name || role}（Supervisor）`;
   }
 
   // Default reviewer only rotates among enabled task-capable agents
@@ -1150,7 +1150,7 @@ export class WarRoomDO extends DurableObject<Env> {
   }
 
   private getPersonDisplayName(role: AuthRole): string {
-    if (role === 'supervisor') return this.getMetaRow().supervisor_name || '監督者';
+    if (role === 'supervisor') return this.getMetaRow().supervisor_name || 'Supervisor';
     return this.getAgentRows()[role]?.name || role;
   }
 
@@ -1533,9 +1533,9 @@ export class WarRoomDO extends DurableObject<Env> {
     if (role === 'supervisor') {
       return {
         id: 'supervisor',
-        name: meta.supervisor_name || '監督者',
-        title: meta.supervisor_title || '監督者',
-        role: meta.supervisor_title || '監督者',
+        name: meta.supervisor_name || 'Supervisor',
+        title: meta.supervisor_title || 'Supervisor',
+        role: meta.supervisor_title || 'Supervisor',
         color: 'supervisor',
         is_supervisor: true,
         is_root_supervisor: true,
@@ -1547,8 +1547,8 @@ export class WarRoomDO extends DurableObject<Env> {
     return {
       id: role,
       name: ag?.name || role,
-      title: ag?.role || '與會者',
-      role: ag?.role || '與會者',
+      title: ag?.role || 'Peserta',
+      role: ag?.role || 'Peserta',
       color: ag?.color || 'teal',
       is_supervisor: appointed,
       is_root_supervisor: false,
@@ -1647,8 +1647,8 @@ export class WarRoomDO extends DurableObject<Env> {
       title: meta.title,
       topic: topic.title,
       active_topic_id: meta.active_topic_id,
-      supervisor_name: meta.supervisor_name || '監督者',
-      supervisor_title: meta.supervisor_title || '監督者',
+      supervisor_name: meta.supervisor_name || 'Supervisor',
+      supervisor_title: meta.supervisor_title || 'Supervisor',
       mode: meta.mode || 'discuss_and_dispatch',
       ui_theme: meta.ui_theme || 'paper',
       phase: topic.phase,
@@ -2032,7 +2032,7 @@ export class WarRoomDO extends DurableObject<Env> {
       typeof body?.note === 'string' && body.note.trim()
         ? body.note.trim().slice(0, 300)
         : stage === 'blocked_by_turn'
-          ? row.note ?? '已醒，但被回合擋住（未提供原因）'
+          ? row.note ?? 'Sudah bangun, tetapi terhalang putaran (alasan tidak diberikan)'
           : row.note ?? null;
 
     this.sql.exec(
@@ -2220,7 +2220,7 @@ export class WarRoomDO extends DurableObject<Env> {
       });
       const assigneeName = agents[row.assignee]?.name || row.assignee;
       this.postSystem(
-        `⏰ 任務 ${row.id}「${row.title}」（${assigneeName}）租約已過期，已自動釋放執行權，請監督者決定重派或取消。`,
+        `⏰ Sewa tugas ${row.id} “${row.title}” (${assigneeName}) telah kedaluwarsa, hak pelaksanaan otomatis dilepas, supervisor silakan putuskan tugaskan ulang atau batalkan.`,
         { topic_id: tid },
         tid
       );
@@ -2293,7 +2293,7 @@ export class WarRoomDO extends DurableObject<Env> {
     return this.insertMessage({
       topic_id: tid,
       sender: 'system',
-      sender_name: '戰情系統',
+      sender_name: 'Sistem kendali',
       kind: 'system',
       content,
       target: 'all',
@@ -2347,13 +2347,13 @@ export class WarRoomDO extends DurableObject<Env> {
       if (!wasAssignee && !wasReviewer) continue;
 
       const roles: string[] = [];
-      if (wasAssignee) roles.push('執行');
-      if (wasReviewer) roles.push('複核');
+      if (wasAssignee) roles.push('Eksekusi');
+      if (wasReviewer) roles.push('Peninjau');
       const note =
         `${task.progress_note ? `${task.progress_note}\n` : ''}` +
-        `[降級處置]「${memberName}」已降回普通成員（只保留複核角色），此卡解除${roles.join('＋')}歸屬，` +
-        `公開停放等待監督者決定：改派／凍結（保持卡關）／完成／刪除。` +
-        `未決任務不會回到被降級者手上；之後監督者可再新指派他複核。`;
+        `[Penanganan penurunan] “${memberName}” telah diturunkan menjadi anggota biasa (hanya mempertahankan peran peninjau), kepemilikan ${roles.join('+')} kartu ini dilepas,` +
+        `diparkir terbuka menunggu keputusan supervisor: tugaskan ulang / bekukan (tetap terhambat) / selesaikan / hapus.` +
+        `Tugas yang belum selesai tidak akan kembali ke tangan yang diturunkan; nanti supervisor bisa menunjuknya lagi untuk meninjau.`;
 
       if (wasAssignee) {
         // Scope hash covers the assignee, so recompute it for the empty
@@ -2421,24 +2421,24 @@ export class WarRoomDO extends DurableObject<Env> {
 
     if (affected.length === 0) {
       this.postSystem(
-        `ℹ️ 監督者：「${memberName}」已降回普通成員（只保留複核角色），仍可被喚醒參與討論，` +
-          `之後你可再新指派他複核；目前沒有未決任務卡需要處置。` +
-          `若要派執行任務給他，需先重新升級為信任成員。`
+        `ℹ️ Supervisor: “${memberName}” telah diturunkan menjadi anggota biasa (hanya mempertahankan peran peninjau), masih bisa dibangunkan untuk ikut diskusi,` +
+          `nanti Anda bisa menunjuknya lagi untuk meninjau; saat ini tidak ada kartu tugas belum selesai yang perlu ditangani.` +
+          `Jika ingin memberi tugas pelaksanaan kepadanya, naikkan dulu lagi menjadi anggota tepercaya.`
       );
     } else {
       for (const topicId of affectedTopics) {
         const cards = affected.filter((a) => a.topic_id === topicId);
         const list = cards
-          .map((a) => `${a.id}「${a.title}」（原${a.roles.join('＋')}，${a.previous_status}）`)
+          .map((a) => `${a.id} “${a.title}” (semula ${a.roles.join('+')}, ${a.previous_status})`)
           .join('、');
         this.postSystem(
-          `⚠️ 監督者：「${memberName}」已降回普通成員（只保留複核角色），仍可被喚醒參與討論，` +
-            `但未決任務不再屬於他、不會再因任務喚醒他執行；已指派給他的複核也已解除，` +
-            `之後由你決定是否再新指派他複核。` +
-            `以下 ${cards.length} 張卡已解除歸屬並公開停放，進度在看板上可見，等待你處置：${list}。` +
-            `下一步選項：1) 改派——開啟任務卡「編輯／改派」換負責人或複核人，改派後重新確認派單；` +
-            `2) 凍結——保持卡關不動，之後再決定；3) 完成——開啟任務卡按「驗收完成」；` +
-            `4) 刪除——開啟任務卡按「刪除」。系統不會自動轉派。`,
+          `⚠️ Supervisor: “${memberName}” telah diturunkan menjadi anggota biasa (hanya mempertahankan peran peninjau), masih bisa dibangunkan untuk ikut diskusi,` +
+            `tetapi tugas yang belum selesai bukan lagi miliknya, tidak akan lagi dibangunkan untuk menjalankannya karena tugas; peninjauan yang telah ditugaskan kepadanya juga telah dilepas,` +
+            `nanti Anda yang memutuskan apakah menunjuknya lagi untuk meninjau.` +
+            `${cards.length} kartu berikut telah dilepas kepemilikannya dan diparkir terbuka, kemajuannya terlihat di papan, menunggu penanganan Anda: ${list}.` +
+            `Pilihan langkah berikutnya: 1) Tugaskan ulang—buka “Edit / Tugaskan ulang” pada kartu tugas untuk mengganti penanggung jawab atau peninjau, setelah ditugaskan ulang konfirmasi ulang penugasan;` +
+            `2) Bekukan—tetap terhambat tidak bergerak, putuskan nanti; 3) Selesaikan—buka kartu tugas dan klik “Verifikasi selesai”;` +
+            `4) Hapus—buka kartu tugas dan klik “Hapus”. Sistem tidak akan mengalihkan penugasan otomatis.`,
           { demoted_member_id: memberId, affected_task_ids: cards.map((a) => a.id) },
           topicId
         );
@@ -2922,12 +2922,12 @@ export class WarRoomDO extends DurableObject<Env> {
     const target = detectMentionTarget(
       content,
       enabledAgents.map((a) => ({ id: a.id, name: a.name })),
-      meta.supervisor_name || '監督者',
+      meta.supervisor_name || 'Supervisor',
       body.target
     );
     const senderName =
       role === 'supervisor'
-        ? meta.supervisor_name || '監督者'
+        ? meta.supervisor_name || 'Supervisor'
         : agentsMap[role]?.name || role;
 
     if (role !== 'supervisor' && topicRow.phase === 'PAUSED') {
@@ -2955,7 +2955,7 @@ export class WarRoomDO extends DurableObject<Env> {
             consecutive_passes: 0,
           });
           this.postSystem(
-            `${senderName} 表示無補充，討論收斂，等待監督者確認或指示。`,
+            `${senderName} menyatakan tidak ada tambahan, diskusi mengerucut, menunggu konfirmasi atau instruksi supervisor.`,
             undefined,
             topicRow.id
           );
@@ -3073,8 +3073,8 @@ export class WarRoomDO extends DurableObject<Env> {
           confirmed: false,
           awaiting_supervisor: reviewerParked,
           progress_note: reviewerParked
-            ? `[待監督者決定] 草案原複核人 ${raw.reviewer} 不可直接指派（${parkReason}），` +
-              `複核歸屬已解除並公開停放，未自動更換；等待監督者決定複核人。`
+            ? `[Menunggu keputusan supervisor] Peninjau awal draf ${raw.reviewer} tidak dapat ditunjuk langsung (${parkReason}),` +
+              `kepemilikan peninjauan telah dilepas dan diparkir terbuka, tidak diganti otomatis; menunggu supervisor memutuskan peninjau.`
             : '',
         });
         if (reviewerParked) {
@@ -3144,8 +3144,8 @@ export class WarRoomDO extends DurableObject<Env> {
           });
           const limitNotice =
             meta.mode === 'standup_sync'
-              ? `📋 輪流簡報同步完成（共 ${nextTurns} 位與會者回報），等待監督者檢視或下達下一步。`
-              : `已達本輪討論上限（${nextTurns}/${effectiveMaxTurns}），自動暫停等待監督者拍板或點擊「繼續討論」。`;
+              ? `📋 Sinkronisasi laporan bergiliran selesai (total ${nextTurns} peserta melapor), menunggu supervisor memeriksa atau memberi langkah berikutnya.`
+              : `Batas diskusi putaran ini telah tercapai (${nextTurns}/${effectiveMaxTurns}), otomatis jeda menunggu keputusan supervisor atau klik “Lanjutkan diskusi”.`;
           this.postSystem(limitNotice, undefined, topicRow.id);
         } else if (wantsConfirm && (nextTurns >= 2 || topicRow.single_target_mode === 1)) {
           this.updateTopicState(topicRow.id, {
@@ -3155,7 +3155,7 @@ export class WarRoomDO extends DurableObject<Env> {
             consecutive_passes: 0,
           });
           this.postSystem(
-            `${senderName} 已提交分工草案，等待監督者確認開工。`,
+            `${senderName} telah mengajukan draf pembagian kerja, menunggu supervisor mengonfirmasi mulai kerja.`,
             undefined,
             topicRow.id
           );
@@ -3182,7 +3182,7 @@ export class WarRoomDO extends DurableObject<Env> {
           this.updateTopicState(topicRow.id, { exec_pings_used: nextPings });
           if (nextPings >= meta.max_exec_pings) {
             this.postSystem(
-              `執行期間成員互相提問已達上限（${nextPings}/${meta.max_exec_pings}），後續需由監督者協調。`,
+              `Pertanyaan antaranggota selama pelaksanaan telah mencapai batas (${nextPings}/${meta.max_exec_pings}), selanjutnya perlu dikoordinasikan supervisor.`,
               undefined,
               topicRow.id
             );
@@ -3430,7 +3430,7 @@ export class WarRoomDO extends DurableObject<Env> {
     const meta = this.getMetaRow();
     if (confirmNow && meta.daily_dispatches_used + 1 > meta.max_daily_dispatches) {
       return errorResponse(
-        `已達每日派單上限（${meta.daily_dispatches_used}/${meta.max_daily_dispatches}），請於設定調整上限後再派單。`,
+        `Batas penugasan harian telah tercapai (${meta.daily_dispatches_used}/${meta.max_daily_dispatches}), sesuaikan batas di pengaturan lalu tugaskan lagi.`,
         429,
         'DAILY_DISPATCH_LIMIT'
       );
@@ -3455,8 +3455,8 @@ export class WarRoomDO extends DurableObject<Env> {
       confirmed: confirmNow,
       awaiting_supervisor: reviewerParked,
       progress_note: reviewerParked
-        ? `[待監督者決定] 草案原複核人 ${body.reviewer} 是普通成員，只能由監督者新指派複核；` +
-          `複核歸屬已解除並公開停放，未自動更換，等待監督者決定複核人。`
+        ? `[Menunggu keputusan supervisor] Peninjau awal draf ${body.reviewer} adalah anggota biasa, hanya bisa ditunjuk baru untuk meninjau oleh supervisor;` +
+          `kepemilikan peninjauan telah dilepas dan diparkir terbuka, tidak diganti otomatis, menunggu supervisor memutuskan peninjau.`
         : '',
     });
     if (reviewerParked) {
@@ -3473,7 +3473,7 @@ export class WarRoomDO extends DurableObject<Env> {
       this.updateRoomMeta({ daily_dispatches_used: meta.daily_dispatches_used + 1 });
       this.updateTopicState(topicRow.id, { phase: 'EXECUTING', next_speaker: null });
       this.postSystem(
-        `${this.supervisorActorName(role)}直接指派任務 ${task.id}「${task.title}」給 ${agents[task.assignee].name}（scope #${task.scope_hash.slice(0, 8)}），開始執行。`,
+        `${this.supervisorActorName(role)} langsung menugaskan tugas ${task.id} “${task.title}” kepada ${agents[task.assignee].name} (scope #${task.scope_hash.slice(0, 8)}), mulai menjalankan.`,
         undefined,
         topicRow.id
       );
@@ -3537,9 +3537,9 @@ export class WarRoomDO extends DurableObject<Env> {
       });
       if (!this.isRootSupervisor(role)) {
         this.postSystem(
-          `⚖️ 版本衝突：任務 ${taskId}「${existing.title}」已被先一步修改，` +
-            `${this.supervisorActorName(role)}的後寫入未覆蓋原決定（目前負責 ${existing.assignee || '待改派'}、` +
-            `複核 ${existing.reviewer || '待指派'}、狀態 ${existing.status}）。衝突已記錄 audit，請原始監督者裁決後再改派。`,
+          `⚖️ Konflik versi: tugas ${taskId} “${existing.title}” telah diubah lebih dulu,` +
+            `penulisan belakangan dari ${this.supervisorActorName(role)} tidak menimpa keputusan awal (saat ini penanggung jawab ${existing.assignee || 'menunggu penugasan ulang'},` +
+            `peninjauan ${existing.reviewer || 'menunggu penunjukan'}, status ${existing.status}). Konflik telah dicatat di audit, supervisor asli silakan memutuskan lalu tugaskan ulang.`,
           { task_id: taskId, conflict_actor: role },
           existing.topic_id
         );
@@ -3754,17 +3754,17 @@ export class WarRoomDO extends DurableObject<Env> {
     if (reviewerReturnToDemoted) {
       nextNote =
         `${nextNote ? `${nextNote}\n` : ''}` +
-        `[降級處置] 複核退回時原負責人已是普通成員（只保留複核角色），此卡解除執行歸屬並公開停放轉為卡關，` +
-        `等待監督者處置：改派／凍結（保持卡關）／完成／刪除。未決任務不會回到被降級者手上。`;
+        `[Penanganan penurunan] Saat peninjauan mengembalikan, penanggung jawab awal sudah menjadi anggota biasa (hanya mempertahankan peran peninjau), kepemilikan pelaksanaan kartu ini dilepas dan diparkir terbuka menjadi terhambat,` +
+        `menunggu penanganan supervisor: tugaskan ulang / bekukan (tetap terhambat) / selesaikan / hapus. Tugas yang belum selesai tidak akan kembali ke tangan yang diturunkan.`;
     }
     if (reviewerParked) {
       nextNote =
         `${nextNote ? `${nextNote}\n` : ''}` +
-        `[待監督者決定] 原複核人 ${reviewerParked.previous_reviewer} 不可繼續複核此卡（${
+        `[Menunggu keputusan supervisor] Peninjau sebelumnya ${reviewerParked.previous_reviewer} tidak bisa meninjau kartu ini（${
           reviewerParked.reason === 'self_review'
-            ? '原複核人與負責人相同，不可自複核'
-            : '原複核人已不在成員名單'
-        }），複核歸屬已解除並公開停放，未自動更換；等待監督者決定複核人。`;
+            ? 'peninjau sebelumnya sama dengan penanggung jawab, tidak boleh meninjau sendiri'
+            : 'peninjau sebelumnya sudah tidak ada di daftar anggota'
+        }），kepemilikan peninjauan telah dilepas dan diparkir terbuka, tidak diganti otomatis; menunggu supervisor memutuskan peninjau.`;
     }
     // Supervisor reassignment is recorded on the card itself (public),
     // not only in audit.
@@ -3774,8 +3774,8 @@ export class WarRoomDO extends DurableObject<Env> {
     if (supervisorReassigned) {
       nextNote =
         `${nextNote ? `${nextNote}\n` : ''}` +
-        `[監督者改派] ${this.supervisorActorName(role)}決定：負責人 ${existing.assignee || '（待改派）'} → ${nextAssignee || '（待改派）'}；` +
-        `複核人 ${existing.reviewer || '（待指派）'} → ${nextReviewer || '（待指派）'}。紀錄見 audit。`;
+        `[Penugasan ulang supervisor] ${this.supervisorActorName(role)} memutuskan: penanggung jawab ${existing.assignee || '(menunggu penugasan ulang)'} → ${nextAssignee || '(menunggu penugasan ulang)'};` +
+        `peninjau ${existing.reviewer || '(menunggu penunjukan)'} → ${nextReviewer || '(menunggu penunjukan)'}. Catatan lihat audit.`;
     }
 
     const scopeFieldsModified =
@@ -3852,7 +3852,7 @@ export class WarRoomDO extends DurableObject<Env> {
     if (reviewWithoutReviewer) {
       nextNote =
         `${nextNote ? `${nextNote}\n` : ''}` +
-        `[待監督者決定] 此卡已送交複核但尚無複核人，複核歸屬公開停放，未自動更換；等待監督者指派複核人。`;
+        `[Menunggu keputusan supervisor] Kartu ini telah diserahkan untuk peninjauan tetapi belum ada peninjau, kepemilikan peninjauan diparkir terbuka, tidak diganti otomatis; menunggu supervisor menunjuk peninjau.`;
     }
 
     const nextScopeHash = await computeTaskScopeHash({
@@ -3962,7 +3962,7 @@ export class WarRoomDO extends DurableObject<Env> {
       });
       this.updateTopicState(topicRow.id, { phase: 'AWAITING_CONFIRM', next_speaker: null });
       this.postSystem(
-        `⚠️ 任務 ${taskId} 範圍內容已變更（scope #${existing.scope_hash.slice(0, 8)} → #${nextScopeHash.slice(0, 8)}），原確認自動失效並退回草案，請重新確認後再派單。`,
+        `⚠️ Isi cakupan tugas ${taskId} telah berubah (scope #${existing.scope_hash.slice(0, 8)} → #${nextScopeHash.slice(0, 8)}), konfirmasi awal otomatis tidak berlaku dan kembali menjadi draf, konfirmasi ulang lalu tugaskan lagi.`,
         undefined,
         topicRow.id
       );
@@ -3992,8 +3992,8 @@ export class WarRoomDO extends DurableObject<Env> {
 
     if (supervisorReassigned) {
       this.postSystem(
-        `🔀 監督者改派：任務 ${updated.id}「${updated.title}」負責人 ${existing.assignee || '（待改派）'} → ${nextAssignee || '（待改派）'}；` +
-          `複核人 ${existing.reviewer || '（待指派）'} → ${nextReviewer || '（待指派）'}（由 ${this.supervisorActorName(role)} 決定，紀錄見卡片備註與 audit）。`,
+        `🔀 Penugasan ulang supervisor: tugas ${updated.id} “${updated.title}” penanggung jawab ${existing.assignee || '(menunggu penugasan ulang)'} → ${nextAssignee || '(menunggu penugasan ulang)'};` +
+          `peninjau ${existing.reviewer || '(menunggu penunjukan)'} → ${nextReviewer || '(menunggu penunjukan)'} (diputuskan oleh ${this.supervisorActorName(role)}, catatan lihat catatan kartu dan audit).`,
         { task_id: updated.id },
         topicRow.id
       );
@@ -4005,36 +4005,36 @@ export class WarRoomDO extends DurableObject<Env> {
         previous_status: existing.status,
         previous_assignee: existing.assignee,
         previous_reviewer: existing.reviewer,
-        roles: ['執行'],
+        roles: ['Eksekusi'],
         disposition_options: ['reassign', 'freeze', 'complete', 'delete'],
       });
       this.postSystem(
-        `⚠️ 監督者：任務 ${updated.id}「${updated.title}」複核退回時，原負責人已是普通成員（只保留複核角色），` +
-          `此卡已解除執行歸屬並公開停放轉為卡關，等待你處置，未決任務不會回到被降級者手上。下一步選項：` +
-          `1) 改派——開啟任務卡「編輯／改派」換負責人，改派後重新確認派單；` +
-          `2) 凍結——保持卡關不動；3) 完成——開啟任務卡按「驗收完成」；4) 刪除——開啟任務卡按「刪除」。`,
+        `⚠️ Supervisor: saat peninjauan tugas ${updated.id} “${updated.title}” mengembalikan, penanggung jawab awal sudah menjadi anggota biasa (hanya mempertahankan peran peninjau),` +
+          `kepemilikan pelaksanaan kartu ini telah dilepas dan diparkir terbuka menjadi terhambat, menunggu penanganan Anda, tugas yang belum selesai tidak akan kembali ke tangan yang diturunkan. Pilihan langkah berikutnya:` +
+          `1) Tugaskan ulang—buka “Edit / Tugaskan ulang” pada kartu tugas untuk mengganti penanggung jawab, setelah ditugaskan ulang konfirmasi ulang penugasan;` +
+          `2) Bekukan—tetap terhambat tidak bergerak; 3) Selesaikan—buka kartu tugas dan klik “Verifikasi selesai”; 4) Hapus—buka kartu tugas dan klik “Hapus”.`,
         { demoted_member_id: existing.assignee, affected_task_ids: [updated.id] },
         topicRow.id
       );
     } else if (reviewWithoutReviewer) {
       this.postSystem(
-        `⚠️ 監督者：任務 ${updated.id}「${updated.title}」已送交複核但尚無複核人，` +
-          `複核歸屬公開停放、未自動更換，等待你指派複核人（可指派普通成員複核）。`,
+        `⚠️ Supervisor: tugas ${updated.id} “${updated.title}” telah diserahkan untuk peninjauan tetapi belum ada peninjau,` +
+          `kepemilikan peninjauan diparkir terbuka, tidak diganti otomatis, menunggu Anda menunjuk peninjau (anggota biasa boleh ditunjuk meninjau).`,
         { task_id: updated.id },
         topicRow.id
       );
     } else if (nextStatus !== existing.status) {
-      const assigneeName = agents[updated.assignee]?.name || updated.assignee || '待改派';
+      const assigneeName = agents[updated.assignee]?.name || updated.assignee || 'Menunggu pengalihan';
       if (nextStatus === 'blocked') {
         this.postSystem(
-          `⚠️ 任務 ${updated.id}「${updated.title}」回報卡關（${assigneeName}）：${updated.progress_note || '未附說明'}`,
+          `⚠️ Tugas ${updated.id} “${updated.title}” melaporkan terhambat (${assigneeName}): ${updated.progress_note || 'tanpa keterangan'}`,
           undefined,
           topicRow.id
         );
       } else if (nextStatus === 'review' && updated.reviewer && updated.reviewer !== 'supervisor') {
         const reviewerName = agents[updated.reviewer]?.name || updated.reviewer;
         this.postSystem(
-          `任務 ${updated.id}「${updated.title}」已送交 ${reviewerName} 交叉複核。`,
+          `Tugas ${updated.id} “${updated.title}” telah diserahkan kepada ${reviewerName} untuk peninjauan silang.`,
           undefined,
           topicRow.id
         );
@@ -4045,7 +4045,7 @@ export class WarRoomDO extends DurableObject<Env> {
         if (allDone && topicRow.phase === 'EXECUTING') {
           this.updateTopicState(topicRow.id, { phase: 'IDLE', next_speaker: null });
           this.postSystem(
-            `✅ 所有已確認分工（共 ${confirmedTasks.length} 項）均已完成，請監督者驗收！`,
+            `✅ Semua pembagian kerja yang telah dikonfirmasi (total ${confirmedTasks.length} item) telah selesai, supervisor silakan verifikasi!`,
             undefined,
             topicRow.id
           );
@@ -4102,9 +4102,9 @@ export class WarRoomDO extends DurableObject<Env> {
       snapshot: existing,
     });
     this.postSystem(
-      `🗑️ ${this.supervisorActorName(role)}刪除了任務 ${taskId}「${existing.title}」` +
-        `（原狀態 ${existing.status}、負責 ${existing.assignee || '待改派'}、複核 ${existing.reviewer || '待指派'}）。` +
-        `刪除理由：${reason}。刪除前進度快照保留在 audit。`,
+      `🗑️ ${this.supervisorActorName(role)} menghapus tugas ${taskId} “${existing.title}”` +
+        `(status awal ${existing.status}, penanggung jawab ${existing.assignee || 'menunggu penugasan ulang'}, peninjauan ${existing.reviewer || 'menunggu penunjukan'}).` +
+        `Alasan penghapusan: ${reason}. Snapshot kemajuan sebelum penghapusan disimpan di audit.`,
       { task_id: taskId },
       existing.topic_id
     );
@@ -4120,7 +4120,7 @@ export class WarRoomDO extends DurableObject<Env> {
     const proposed = tasks.filter((t) => t.status === 'proposed');
     if (proposed.length === 0) {
       return errorResponse(
-        '目前沒有待確認的分工草案，請先新增或請與會者提出草案。',
+        'Saat ini tidak ada draf pembagian kerja yang menunggu konfirmasi, tambahkan dulu atau minta peserta mengajukan draf.',
         400,
         'NO_PROPOSED_TASKS'
       );
@@ -4136,7 +4136,7 @@ export class WarRoomDO extends DurableObject<Env> {
     }
     if (proposed.some((t) => !this.canTakeTasks(t.assignee))) {
       return errorResponse(
-        '草案中有僅討論的外部成員被指派執行任務；請先由監督者升級為信任成員、改派給可接任務的成員，或刪除該草案。',
+        'Dalam draf ada anggota eksternal yang hanya berdiskusi ditugaskan menjalankan tugas; supervisor naikkan dulu menjadi anggota tepercaya, tugaskan ulang ke anggota yang bisa menerima tugas, atau hapus draf itu.',
         403,
         'EXTERNAL_ASSIGNEE_FORBIDDEN'
       );
@@ -4145,7 +4145,7 @@ export class WarRoomDO extends DurableObject<Env> {
     const meta = this.getMetaRow();
     if (meta.daily_dispatches_used + proposed.length > meta.max_daily_dispatches) {
       return errorResponse(
-        `本次派單（${proposed.length} 項）將超過每日上限（已用 ${meta.daily_dispatches_used}/${meta.max_daily_dispatches}）。`,
+        `Penugasan kali ini (${proposed.length} item) akan melebihi batas harian (terpakai ${meta.daily_dispatches_used}/${meta.max_daily_dispatches}).`,
         429,
         'DAILY_DISPATCH_LIMIT'
       );
@@ -4178,11 +4178,11 @@ export class WarRoomDO extends DurableObject<Env> {
         t.reviewer === t.assignee ? 'self_review' : 'unknown_reviewer';
       const nextNote = reviewerParked
         ? `${t.progress_note ? `${t.progress_note}\n` : ''}` +
-          `[待監督者決定] 草案原複核人 ${t.reviewer} 不可複核此卡（${
+          `[Menunggu keputusan supervisor] Peninjau draf sebelumnya ${t.reviewer} tidak bisa meninjau kartu ini（${
             parkReason === 'self_review'
-              ? '原複核人與負責人相同，不可自複核'
-              : '原複核人已不在成員名單'
-          }），複核歸屬已解除並公開停放，未自動更換；等待監督者決定複核人。`
+              ? 'peninjau sebelumnya sama dengan penanggung jawab, tidak boleh meninjau sendiri'
+              : 'peninjau sebelumnya sudah tidak ada di daftar anggota'
+          }），kepemilikan peninjauan telah dilepas dan diparkir terbuka, tidak diganti otomatis; menunggu supervisor memutuskan peninjau.`
         : t.progress_note;
       this.sql.exec(
         `UPDATE tasks SET
@@ -4207,7 +4207,7 @@ export class WarRoomDO extends DurableObject<Env> {
         t.id
       );
       if (reviewerParked) {
-        reviewerParkedList.push(`${t.id}：原複核人 ${t.reviewer} 已解除停放`);
+        reviewerParkedList.push(`${t.id}: peninjau awal ${t.reviewer} telah dilepas dan diparkir`);
         this.recordAudit('system', 'reviewer_parked_awaiting_supervisor', t.id, {
           previous_reviewer: t.reviewer,
           new_reviewer: null,
@@ -4234,7 +4234,7 @@ export class WarRoomDO extends DurableObject<Env> {
       perAssignee.set(label, (perAssignee.get(label) || 0) + 1);
     }
     const summaryText = Array.from(perAssignee.entries())
-      .map(([name, count]) => `${name}: ${count} 項`)
+      .map(([name, count]) => `${name}: ${count} item`)
       .join('、');
 
     this.updateRoomMeta({
@@ -4255,14 +4255,14 @@ export class WarRoomDO extends DurableObject<Env> {
         const after = updatedTasks.find((u) => u.id === t.id);
         const rev = after?.reviewer
           ? agents[after.reviewer]?.name || after.reviewer
-          : '待指派（停放）';
-        return `${t.id} 複核：${rev}${t.reviewer_is_suggestion ? '（原為系統建議，確認即監督者決定）' : ''}`;
+          : 'Menunggu penunjukan (diparkir)';
+        return `${t.id} peninjauan: ${rev}${t.reviewer_is_suggestion ? '(semula saran sistem, konfirmasi berarti keputusan supervisor)' : ''}`;
       })
       .join('；');
     this.postSystem(
-      `✅ ${this.supervisorActorName(actor)}已確認並鎖定 ${proposed.length} 項分工範圍（${summaryText}，租約 ${meta.lease_minutes} 分鐘），正式進入平行執行！${reviewerSummary}。` +
+      `✅ ${this.supervisorActorName(actor)} mengonfirmasi dan mengunci  ${proposed.length}  ruang lingkup tugas（${summaryText}，lease ${meta.lease_minutes} menit），kini dieksekusi paralel！${reviewerSummary}。` +
         (reviewerParkedList.length > 0
-          ? ` 以下複核歸屬已解除並公開停放、未自動更換，等待監督者決定複核人（紀錄見 audit 與卡片備註）：${reviewerParkedList.join('、')}。`
+          ? ` Kepemilikan peninjauan berikut telah dilepas dan diparkir terbuka, tidak diganti otomatis, menunggu supervisor memutuskan peninjau (catatan lihat audit dan catatan kartu): ${reviewerParkedList.join(', ')}.`
           : ''),
       { confirmed_ids: proposed.map((t) => t.id) },
       topicRow.id
@@ -4281,7 +4281,7 @@ export class WarRoomDO extends DurableObject<Env> {
     this.updateTopicState(topicRow.id, { phase: 'PAUSED', next_speaker: null });
     this.recordAudit(actor, 'room_paused', null, { topic_id: topicRow.id });
     this.postSystem(
-      '🛑 監督者已暫停本議題運作，所有與會代理均進入靜止待命。',
+      '🛑 Supervisor telah menjeda operasi topik ini, semua agen peserta masuk siaga diam.',
       undefined,
       topicRow.id
     );
@@ -4304,11 +4304,11 @@ export class WarRoomDO extends DurableObject<Env> {
         topic_id: topicRow.id,
         phase: 'EXECUTING',
       });
-      this.postSystem('▶ 監督者已恢復運作，回到「平行執行」階段。', undefined, topicRow.id);
+      this.postSystem('▶ Supervisor telah melanjutkan operasi, kembali ke tahap “Pelaksanaan paralel”.', undefined, topicRow.id);
     } else if (meta.mode === 'dispatch_only' || !nextSpeaker) {
       this.updateTopicState(topicRow.id, { phase: 'IDLE', next_speaker: null });
       this.recordAudit(actor, 'room_resumed', null, { topic_id: topicRow.id, phase: 'IDLE' });
-      this.postSystem('▶ 監督者已恢復戰情室（待機中）。', undefined, topicRow.id);
+      this.postSystem('▶ Supervisor telah melanjutkan ruang kendali (sedang siaga).', undefined, topicRow.id);
     } else {
       const nextMax =
         topicRow.ai_turns_used >= meta.max_ai_turns ? meta.max_ai_turns + 4 : meta.max_ai_turns;
@@ -4328,7 +4328,7 @@ export class WarRoomDO extends DurableObject<Env> {
         speaker: nextSpeaker,
       });
       this.postSystem(
-        `▶ 監督者已恢復討論，由 ${agents[nextSpeaker]?.name || nextSpeaker} 接續發言。`,
+        `▶ Supervisor telah melanjutkan diskusi, ${agents[nextSpeaker]?.name || nextSpeaker} melanjutkan berbicara.`,
         undefined,
         topicRow.id
       );
@@ -4340,7 +4340,7 @@ export class WarRoomDO extends DurableObject<Env> {
     const meta = this.getMetaRow();
     const topicRow = this.resolveTopicRow(requestedTopicId);
     if (meta.mode === 'dispatch_only') {
-      return errorResponse('目前為純派單模式，請先切換回「討論＋派單」模式。', 400);
+      return errorResponse('Saat ini mode penugasan murni, beralih dulu kembali ke mode “Diskusi + Penugasan”.', 400);
     }
     const enabledIds = this.getEnabledAgentIds();
     const nextMax = Math.min(30, meta.max_ai_turns + extra);
@@ -4353,7 +4353,7 @@ export class WarRoomDO extends DurableObject<Env> {
       consecutive_passes: 0,
     });
     this.postSystem(
-      `➕ 監督者增加 ${extra} 輪討論額度（上限調整為 ${nextMax} 輪），繼續討論。`,
+      `➕ Supervisor menambah kuota diskusi ${extra} putaran (batas disesuaikan menjadi ${nextMax} putaran), lanjutkan diskusi.`,
       undefined,
       topicRow.id
     );
@@ -4367,7 +4367,7 @@ export class WarRoomDO extends DurableObject<Env> {
     };
     const rawTitle = (body.title ?? body.topic ?? '').trim();
     const existingCount = this.getTopicRows().length;
-    const title = rawTitle || `議題 ${existingCount + 1}`;
+    const title = rawTitle || `Topik ${existingCount + 1}`;
     const bytes = new Uint8Array(5);
     crypto.getRandomValues(bytes);
     const topicId = `topic-${Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('')}`;
@@ -4386,7 +4386,7 @@ export class WarRoomDO extends DurableObject<Env> {
 
     this.updateRoomMeta({ active_topic_id: topicId });
     this.recordAudit(actor, 'topic_created', null, { topic_id: topicId, title });
-    this.postSystem(`🧭 已建立獨立議題分頁：「${title}」`, undefined, topicId);
+    this.postSystem(`🧭 Tab topik terpisah telah dibuat: “${title}”`, undefined, topicId);
 
     const room = this.buildRoomState(topicId);
     this.broadcast('topic_created', { topic_id: topicId, title });
@@ -4428,7 +4428,7 @@ export class WarRoomDO extends DurableObject<Env> {
 
     const all = this.getTopicRows();
     if (all.length <= 1) {
-      return errorResponse('至少需保留一個議題分頁，請先開啟新議題再刪除此頁。', 400, 'LAST_TOPIC');
+      return errorResponse('Setidaknya satu tab topik harus dipertahankan, buka topik baru dulu lalu hapus halaman ini.', 400, 'LAST_TOPIC');
     }
 
     this.sql.exec(`DELETE FROM messages WHERE topic_id = ?`, topicId);
@@ -4514,7 +4514,7 @@ export class WarRoomDO extends DurableObject<Env> {
 
     const nextSupervisorName =
       body.supervisor_name !== undefined
-        ? body.supervisor_name.trim().slice(0, 32) || '監督者'
+        ? body.supervisor_name.trim().slice(0, 32) || 'Supervisor'
         : meta.supervisor_name;
 
     if (nextSupervisorName !== meta.supervisor_name) {
@@ -4534,7 +4534,7 @@ export class WarRoomDO extends DurableObject<Env> {
       supervisor_name: nextSupervisorName,
       supervisor_title:
         body.supervisor_title !== undefined
-          ? body.supervisor_title.trim().slice(0, 20) || '監督者'
+          ? body.supervisor_title.trim().slice(0, 20) || 'Supervisor'
           : meta.supervisor_title,
       mode: nextMode,
       ui_theme: nextTheme,
@@ -4648,7 +4648,7 @@ export class WarRoomDO extends DurableObject<Env> {
     } | null;
 
     if (!body || !body.name?.trim()) {
-      return errorResponse('請輸入與會者名稱');
+      return errorResponse('Masukkan nama peserta');
     }
 
     const existingList = this.getAgentRowList();
@@ -4657,7 +4657,7 @@ export class WarRoomDO extends DurableObject<Env> {
       id = sanitizeAgentId(body.id);
       if (!id) {
         return errorResponse(
-          '與會者 ID 需為 2–32 字元小寫英文、數字、底線或連字號，且不可使用系統保留字',
+          'ID peserta harus 2–32 karakter huruf Inggris kecil, angka, garis bawah, atau tanda hubung, dan tidak boleh memakai kata cadangan sistem',
           400,
           'INVALID_MEMBER_ID'
         );
@@ -4675,18 +4675,18 @@ export class WarRoomDO extends DurableObject<Env> {
     }
 
     if (existingList.some((a) => a.id === id)) {
-      return errorResponse(`與會者 ID「${id}」已存在`, 409, 'MEMBER_EXISTS');
+      return errorResponse(`ID peserta “${id}” sudah ada`, 409, 'MEMBER_EXISTS');
     }
 
     let plainToken = '';
     if (body.custom_token && body.custom_token.trim()) {
       if (!isUsableSecret(body.custom_token)) {
-        return errorResponse('自訂 Token 至少需 16 字元且不可使用範本字串', 400, 'WEAK_TOKEN');
+        return errorResponse('Token kustom minimal 16 karakter dan tidak boleh memakai string templat', 400, 'WEAK_TOKEN');
       }
       plainToken = body.custom_token.trim();
       if (await this.isTokenAlreadyInUse(plainToken)) {
         return errorResponse(
-          '此 Token 已被管理者或其他與會者使用，請換一組',
+          'Token ini sudah dipakai admin atau peserta lain, ganti dengan yang lain',
           409,
           'TOKEN_IN_USE'
         );
@@ -4718,7 +4718,7 @@ export class WarRoomDO extends DurableObject<Env> {
       ) VALUES (?, ?, ?, ?, ?, 'offline', NULL, 0, 0, ?, ?, ?, ?, 0, ?)`,
       id,
       body.name.trim().slice(0, 32),
-      (body.role || '協作與會者').trim().slice(0, 64),
+      (body.role || 'Kolaborator').trim().slice(0, 64),
       color,
       startEnabled,
       tokenHash,
@@ -4889,9 +4889,9 @@ export class WarRoomDO extends DurableObject<Env> {
       );
       this.postSystem(
         nextAppointed === 1
-          ? `👑 原始監督者已指派「${nextName}」為監督者：只能新增任務、確認任務、指派執行者與複核人；` +
-              `等級／信任升降與其他管理權限須原始監督者同意，也不能動原始監督者。`
-          : `👑 原始監督者已撤銷「${nextName}」的監督者身分，回到先前的信任等級（${nextPermissionLevel === 'execute' ? '執行' : '複核跟討論'}）。`
+          ? `👑 Supervisor asli telah menunjuk “${nextName}” sebagai supervisor: hanya bisa menambah tugas, mengonfirmasi tugas, menunjuk pelaksana dan peninjau;` +
+              `naik/turun tingkat/kepercayaan dan hak admin lain harus disetujui supervisor asli, dan tidak bisa mengubah supervisor asli.`
+          : `👑 Supervisor asli telah mencabut identitas supervisor “${nextName}”, kembali ke tingkat kepercayaan sebelumnya (${nextPermissionLevel === 'execute' ? 'pelaksanaan' : 'peninjauan dan diskusi'}).`
       );
     }
     // Demotion of a trusted external member triggers task disposition
@@ -4905,8 +4905,8 @@ export class WarRoomDO extends DurableObject<Env> {
     // T-012 simplified: the appointed seat was cleared above with the
     // trust demotion; announce it publicly with audit.
     const supervisorWarning = supervisorClearedOnDemotion
-      ? `「${nextName}」已降回普通成員，執行與指派監督者身分已直接清除，退回複核跟討論層；` +
-        `之後須由原始監督者重新指派，才會再成為監督者。`
+      ? `“${nextName}” telah diturunkan menjadi anggota biasa, identitas pelaksanaan dan supervisor yang ditunjuk telah langsung dihapus, kembali ke lapisan peninjauan dan diskusi;` +
+        `setelah itu harus ditunjuk ulang oleh supervisor asli, baru menjadi supervisor lagi.`
       : null;
     if (supervisorClearedOnDemotion) {
       this.recordAudit(actor, 'member_supervisor_cleared_on_demotion', null, {
@@ -4916,7 +4916,7 @@ export class WarRoomDO extends DurableObject<Env> {
         warning: supervisorWarning,
         returned_permission_level: nextPermissionLevel,
       });
-      this.postSystem(`👑 監督者身分已清除：${supervisorWarning}`);
+      this.postSystem(`👑 Identitas supervisor telah dihapus: ${supervisorWarning}`);
     }
     if (trustChanged) {
       this.recordAudit(
@@ -4967,7 +4967,7 @@ export class WarRoomDO extends DurableObject<Env> {
     if (mode === 'reset_env') {
       if (!this.getEnvFallbackToken(memberId)) {
         return errorResponse(
-          '此與會者沒有對應的 Cloudflare Secret 備援，無法重置為環境密鑰',
+          'Peserta ini tidak punya cadangan Cloudflare Secret yang sesuai, tidak dapat diatur ulang menjadi kunci lingkungan',
           400,
           'NO_ENV_FALLBACK'
         );
@@ -4993,12 +4993,12 @@ export class WarRoomDO extends DurableObject<Env> {
     let plainToken = '';
     if (mode === 'custom') {
       if (!isUsableSecret(body.custom_token)) {
-        return errorResponse('新 Token 至少需 16 字元且不可使用範本字串', 400, 'WEAK_TOKEN');
+        return errorResponse('Token baru minimal 16 karakter dan tidak boleh memakai string templat', 400, 'WEAK_TOKEN');
       }
       plainToken = body.custom_token.trim();
       if (await this.isTokenAlreadyInUse(plainToken)) {
         return errorResponse(
-          '此 Token 已被管理者或其他與會者使用，請換一組',
+          'Token ini sudah dipakai admin atau peserta lain, ganti dengan yang lain',
           409,
           'TOKEN_IN_USE'
         );
@@ -5041,7 +5041,7 @@ export class WarRoomDO extends DurableObject<Env> {
 
     const remaining = this.getAgentRowList().filter((a) => a.id !== memberId);
     if (remaining.length === 0) {
-      return errorResponse('至少需保留一位與會者', 400, 'LAST_MEMBER');
+      return errorResponse('Setidaknya satu peserta harus dipertahankan', 400, 'LAST_MEMBER');
     }
 
     this.sql.exec(`DELETE FROM agents WHERE id = ?`, memberId);
@@ -5230,27 +5230,27 @@ export class WarRoomDO extends DurableObject<Env> {
       (t) => !topicParam || t.topic_id === topicParam
     );
     const fmtTime = (ms: number) =>
-      new Intl.DateTimeFormat('zh-TW', {
-        timeZone: 'Asia/Taipei',
+      new Intl.DateTimeFormat('id-ID', {
+        timeZone: 'Asia/Jakarta',
         year: 'numeric', month: '2-digit', day: '2-digit',
         hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false,
       }).format(new Date(ms));
     const lines: string[] = [];
     if (format === 'md') {
-      lines.push(`# ${meta.title} — 對話匯出`, '');
-      lines.push(`- 匯出時間：${fmtTime(Date.now())}（Asia/Taipei）`);
-      lines.push(`- 範圍：${topicParam ? topics[0].title : '全部議題'}（${messages.length} 則訊息）`, '');
+      lines.push(`# ${meta.title} — Ekspor percakapan`, '');
+      lines.push(`- Waktu ekspor: ${fmtTime(Date.now())} (Asia/Jakarta)`);
+      lines.push(`- Cakupan: ${topicParam ? topics[0].title : 'semua topik'} (${messages.length} pesan)`, '');
     } else {
-      lines.push(`${meta.title} — 對話匯出`);
-      lines.push(`匯出時間：${fmtTime(Date.now())}（Asia/Taipei）`);
-      lines.push(`範圍：${topicParam ? topics[0].title : '全部議題'}（${messages.length} 則訊息）`, '');
+      lines.push(`${meta.title} — Ekspor percakapan`);
+      lines.push(`Waktu ekspor: ${fmtTime(Date.now())} (Asia/Jakarta)`);
+      lines.push(`Cakupan: ${topicParam ? topics[0].title : 'semua topik'} (${messages.length} pesan)`, '');
     }
     for (const topic of topics) {
-      lines.push(format === 'md' ? `## 議題：${topic.title}` : `=== 議題：${topic.title} ===`, '');
+      lines.push(format === 'md' ? `## Topik: ${topic.title}` : `=== Topik: ${topic.title} ===`, '');
       const topicMsgs = messages.filter((m) => m.topic_id === topic.id);
-      if (topicMsgs.length === 0) lines.push('（無訊息）', '');
+      if (topicMsgs.length === 0) lines.push('(tidak ada pesan)', '');
       for (const m of topicMsgs) {
-        const reply = m.meta?.reply_to_id ? `（回覆 #${m.meta.reply_to_id}）` : '';
+        const reply = m.meta?.reply_to_id ? `（Balas #${m.meta.reply_to_id}）` : '';
         if (format === 'md') {
           lines.push(`**[${fmtTime(m.created_at)}] ${m.sender_name}**${reply}：`, '', m.content, '');
         } else {
@@ -5259,16 +5259,16 @@ export class WarRoomDO extends DurableObject<Env> {
       }
       const topicTasks = tasks.filter((t) => t.topic_id === topic.id);
       if (topicTasks.length > 0) {
-        lines.push(format === 'md' ? '### 任務卡' : '--- 任務卡 ---', '');
+        lines.push(format === 'md' ? '### Kartu tugas' : '--- Kartu tugas ---', '');
         for (const t of topicTasks) {
           lines.push(
             format === 'md'
-              ? `- **${t.id}** ${t.title}（${t.status}，負責：${t.assignee}${t.reviewer ? `，複核：${t.reviewer}` : ''}）`
-              : `- ${t.id} ${t.title}（${t.status}，負責：${t.assignee}${t.reviewer ? `，複核：${t.reviewer}` : ''}）`
+              ? `- **${t.id}** ${t.title} (${t.status}, penanggung jawab: ${t.assignee}${t.reviewer ? `，Peninjau: ${t.reviewer}` : ''}）`
+              : `- ${t.id} ${t.title} (${t.status}, penanggung jawab: ${t.assignee}${t.reviewer ? `，Peninjau: ${t.reviewer}` : ''}）`
           );
-          if (t.description) lines.push(`  - 說明：${t.description}`);
-          if (t.deliverable) lines.push(`  - 交付：${t.deliverable}`);
-          if (t.forbidden) lines.push(`  - 禁止：${t.forbidden}`);
+          if (t.description) lines.push(`  - Keterangan: ${t.description}`);
+          if (t.deliverable) lines.push(`  - Serahan: ${t.deliverable}`);
+          if (t.forbidden) lines.push(`  - Larangan: ${t.forbidden}`);
         }
         lines.push('');
       }
@@ -5313,7 +5313,7 @@ export class WarRoomDO extends DurableObject<Env> {
           {
             ok: false,
             authenticated: false,
-            error: hasExplicitToken ? 'Token 無效或已停用，請重新確認' : undefined,
+            error: hasExplicitToken ? 'Token tidak valid atau telah dinonaktifkan, periksa lagi' : undefined,
           },
           hasExplicitToken ? 401 : 200
         );
@@ -5576,7 +5576,7 @@ export class WarRoomDO extends DurableObject<Env> {
     }
     if (path === '/api/audit' && method === 'GET') {
       // T-012 simplified: audit is public read-only for every member
-      // (supervisor: 公開就公正也明瞭). Only GET exists; there is no
+      // (supervisor: terbuka itu adil dan jelas). Only GET exists; there is no
       // write route, so nobody can edit the trail through the API.
       const limit = clampInt(url.searchParams.get('limit'), 1, 500, 100);
       return jsonResponse({ ok: true, events: this.getAuditEvents(limit) });

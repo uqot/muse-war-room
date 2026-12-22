@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="id">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content" />
   <title>Muse Amigos · Cloudflare War Room</title>
-  <meta name="description" content="監督者與多位 Meta Muse AI 及協作者即時討論、確認分工與平行執行的 Cloudflare 一站式無邊框戰情室。" />
+  <meta name="description" content="Ruang kendali Cloudflare tanpa batas tempat supervisor, beberapa AI Meta Muse, dan kolaborator berdiskusi langsung, mengonfirmasi pembagian kerja, dan mengeksekusi secara paralel." />
   <meta name="theme-color" content="#F2F1EC" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -15,39 +15,39 @@
   <link rel="manifest" href="/manifest.json" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/styles.css?v=20261222e" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css?v=20261222id" />
 </head>
 <body>
   <!-- Universal Auth Gate Modal (supports Supervisor OR any Participant Token) -->
   <div id="auth-gate" class="auth-gate" role="dialog" aria-modal="true" aria-labelledby="auth-title">
     <div class="auth-card">
       <div class="auth-eyebrow">CLOUDFLARE WAR ROOM · ROLE-AWARE ACCESS</div>
-      <h2 id="auth-title" class="auth-heading">進入 Muse Amigos</h2>
+      <h2 id="auth-title" class="auth-heading">Masuk ke Muse Amigos</h2>
       <p class="auth-desc">
-        請輸入你的 <strong>存取 Token</strong>（可使用監督者密鑰，或任一位與會者的專屬 Token 登入，系統將自動帶入對應身分與專屬資料視角）。
+        Masukkan <strong>Token Akses</strong>(pakai kunci supervisor, atau token pribadi anggota mana pun; kamu akan masuk dengan identitas dan tampilan itu).
       </p>
       <form id="auth-form" class="auth-form">
-        <label class="field-label" for="auth-token-input">存取 Token</label>
+        <label class="field-label" for="auth-token-input">Token Akses</label>
         <input
           id="auth-token-input"
           class="text-input mono-input"
           type="password"
           autocomplete="current-password"
-          placeholder="貼上 SUPERVISOR_TOKEN 或與會者 Token…"
+          placeholder="Tempel SUPERVISOR_TOKEN atau token anggota…"
           required
         />
         <label class="checkbox-row">
           <input id="auth-remember" type="checkbox" checked />
-          <span>記住於此瀏覽器（localStorage）</span>
+          <span>Ingat di browser ini (localStorage)</span>
         </label>
         <div id="auth-error" class="form-error hidden" role="alert"></div>
         <button id="auth-submit-btn" type="submit" class="btn btn-primary btn-full">
-          驗證身分並進入戰情室
+          Verifikasi dan masuk ruang kendali
         </button>
       </form>
       <p class="auth-footnote">
-        所有角色權限皆由後端強制驗證：僅監督者可確認分工、刪訊息、刪議題與換發密鑰；與會者登入後將以自身視角檢視專屬任務。
+        Semua izin ditegakkan di server: hanya supervisor yang bisa mengonfirmasi penugasan, menghapus pesan/topik, dan mengganti kunci; anggota melihat tugasnya sendiri dari tampilannya.
       </p>
     </div>
   </div>
@@ -58,85 +58,85 @@
     <header class="topbar">
       <div class="topbar-left">
         <div class="brand-title-row">
-          <h1 id="room-title" class="room-title" title="點擊可修改戰情室名稱">Muse Amigos</h1>
-          <button id="btn-rename-room" type="button" class="btn-rename-inline root-only" title="快速更改房間名稱" aria-label="修改房間名稱">✎</button>
-          <span id="ws-status" class="conn-badge conn-connecting" title="即時連線狀態">
+          <h1 id="room-title" class="room-title" title="Klik untuk ganti nama war room">Muse Amigos</h1>
+          <button id="btn-rename-room" type="button" class="btn-rename-inline root-only" title="Ganti nama cepat" aria-label="Ganti nama ruangan">✎</button>
+          <span id="ws-status" class="conn-badge conn-connecting" title="Status koneksi langsung">
             <span class="conn-dot"></span>
-            <span id="ws-status-text">連線中</span>
+            <span id="ws-status-text">Menghubungkan</span>
           </span>
-          <span id="viewer-badge" class="viewer-badge hidden" title="目前登入身分"></span>
+          <span id="viewer-badge" class="viewer-badge hidden" title="Masuk sebagai"></span>
         </div>
         <div class="meta-strip">
-          <span id="phase-badge" class="phase-badge phase-IDLE">待機中</span>
-          <select id="topbar-mode-select" class="mode-select-pill root-only" aria-label="切換互動模式" title="快速切換互動模式主題">
-            <option value="discuss_and_dispatch">💬 討論＋派單</option>
-            <option value="brainstorm">💡 腦力激盪</option>
-            <option value="debate_review">⚔️ 紅藍攻防／審查</option>
-            <option value="standup_sync">📋 輪流簡報同步</option>
-            <option value="dispatch_only">🔒 純派單模式</option>
+          <span id="phase-badge" class="phase-badge phase-IDLE">Siaga</span>
+          <select id="topbar-mode-select" class="mode-select-pill root-only" aria-label="Ganti mode interaksi" title="Ganti cepat mode interaksi">
+            <option value="discuss_and_dispatch">💬 Diskusi + Penugasan</option>
+            <option value="brainstorm">💡 Curah gagasan</option>
+            <option value="debate_review">⚔️ Peninjauan red-team</option>
+            <option value="standup_sync">📋 Briefing bergilir</option>
+            <option value="dispatch_only">🔒 Penugasan saja</option>
           </select>
-          <span id="mode-badge" class="meta-pill participant-only hidden" title="互動模式">💬 討論＋派單</span>
-          <span id="turn-counter" class="meta-pill mono-text" title="討論輪次與每日派單統計">討論輪次 0 / 6</span>
+          <span id="mode-badge" class="meta-pill participant-only hidden" title="Mode interaksi">💬 Diskusi + Penugasan</span>
+          <span id="turn-counter" class="meta-pill mono-text" title="Putaran diskusi & statistik penugasan harian">Putaran diskusi 0 / 6</span>
         </div>
       </div>
 
       <div class="topbar-right">
         <!-- Dynamic Participant Live Presence Strip (click chip as Supervisor to quick-rename) -->
-        <div id="presence-group" class="presence-group" aria-label="與會者連線狀態"></div>
+        <div id="presence-group" class="presence-group" aria-label="Status koneksi peserta"></div>
 
         <!-- Primary Controls -->
         <div class="control-group">
-          <div class="layout-toggle-group" role="group" aria-label="版面比例切換">
-            <button type="button" class="layout-btn active" data-layout="70-30" title="對話 70% / 看板 30%">70/30</button>
-            <button type="button" class="layout-btn" data-layout="50-50" title="對話 50% / 看板 50%">50/50</button>
-            <button type="button" class="layout-btn" data-layout="100-0" title="收合看板，全寬對話">全寬</button>
+          <div class="layout-toggle-group" role="group" aria-label="Rasio tampilan">
+            <button type="button" class="layout-btn active" data-layout="70-30" title="Chat 70% / Papan 30%">70/30</button>
+            <button type="button" class="layout-btn" data-layout="50-50" title="Chat 50% / Papan 50%">50/50</button>
+            <button type="button" class="layout-btn" data-layout="100-0" title="Sembunyikan papan, chat lebar penuh">Lebar penuh</button>
           </div>
-          <button id="btn-pause-resume" type="button" class="btn btn-soft-danger root-only" title="緊急暫停或恢復" aria-label="暫停或恢復運作">
-            <span class="btn-icon-glyph" aria-hidden="true">⏸</span><span class="btn-label">暫停</span>
+          <button id="btn-pause-resume" type="button" class="btn btn-soft-danger root-only" title="Jeda darurat / lanjutkan" aria-label="Jeda atau lanjutkan">
+            <span class="btn-icon-glyph" aria-hidden="true">⏸</span><span class="btn-label">Jeda</span>
           </button>
-          <button id="btn-settings" type="button" class="btn btn-soft" title="成員等級、權限紀錄與設定" aria-label="設定">
-            <span class="btn-icon-glyph" aria-hidden="true">⚙</span><span class="btn-label">設定</span>
+          <button id="btn-settings" type="button" class="btn btn-soft" title="Tingkatan anggota, catatan izin, dan pengaturan" aria-label="Pengaturan">
+            <span class="btn-icon-glyph" aria-hidden="true">⚙</span><span class="btn-label">Pengaturan</span>
           </button>
-          <button id="btn-participant-logout" type="button" class="btn btn-soft participant-only hidden" title="切換身分或登出" aria-label="切換帳號">
-            <span class="btn-icon-glyph" aria-hidden="true">⇄</span><span class="btn-label">切換帳號</span>
+          <button id="btn-participant-logout" type="button" class="btn btn-soft participant-only hidden" title="Ganti identitas atau keluar" aria-label="Ganti akun">
+            <span class="btn-icon-glyph" aria-hidden="true">⇄</span><span class="btn-label">Ganti akun</span>
           </button>
         </div>
       </div>
     </header>
 
     <!-- Browser-Style Horizontal Topic Tab Bar -->
-    <div class="topic-bar" role="tablist" aria-label="議題分頁列">
+    <div class="topic-bar" role="tablist" aria-label="Tab topik">
       <div id="topic-tabs" class="topic-tabs"></div>
-      <button id="btn-new-topic" type="button" class="topic-add-btn root-only" title="開啟全新的獨立議題頁面">
-        ＋ 新議題
+      <button id="btn-new-topic" type="button" class="topic-add-btn root-only" title="Buka halaman topik mandiri baru">
+        ＋ Topik baru
       </button>
       <!-- Mobile-only single wake button + member menu (desktop uses #wake-bar) -->
       <div id="wake-menu-wrap" class="wake-menu-wrap root-only hidden">
-        <button id="btn-wake-menu" type="button" class="wake-menu-btn" aria-haspopup="menu" aria-expanded="false" aria-label="喚醒成員">⚡ 喚醒 ▾</button>
-        <div id="wake-menu" class="wake-menu hidden" role="menu" aria-label="選擇要喚醒的成員"></div>
+        <button id="btn-wake-menu" type="button" class="wake-menu-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Bangunkan anggota">⚡ Bangunkan ▾</button>
+        <div id="wake-menu" class="wake-menu hidden" role="menu" aria-label="Pilih anggota yang dibangunkan"></div>
       </div>
     </div>
 
     <!-- Explicit wake buttons + ack status (supervisor only) -->
-    <div id="wake-bar" class="wake-bar root-only hidden" aria-label="喚醒與回執狀態"></div>
+    <div id="wake-bar" class="wake-bar root-only hidden" aria-label="Status bangunkan dan tanda terima"></div>
 
     <!-- Mobile Navigation Tabs -->
-    <nav class="mobile-tabs" aria-label="檢視切換">
+    <nav class="mobile-tabs" aria-label="Ganti tampilan">
       <button id="tab-chat" type="button" class="mobile-tab active" data-pane="chat">
-        即時討論
+        Diskusi langsung
       </button>
       <button id="tab-tasks" type="button" class="mobile-tab" data-pane="tasks">
-        分工看板 <span id="mobile-task-count" class="tab-count">0</span>
+        Papan tugas <span id="mobile-task-count" class="tab-count">0</span>
       </button>
     </nav>
 
     <!-- Main 2-Column Borderless Workspace -->
     <main id="workspace" class="workspace layout-70-30">
       <!-- Left Column: Live Chat Surface -->
-      <section id="pane-chat" class="chat-pane active" aria-label="即時討論室">
+      <section id="pane-chat" class="chat-pane active" aria-label="Ruang diskusi langsung">
         <!-- Contextual Action Banner -->
         <div id="action-banner" class="action-banner hidden" role="status">
-          <button id="banner-toggle" class="banner-toggle" type="button" aria-expanded="false" aria-controls="banner-detail" aria-label="展開詳情">
+          <button id="banner-toggle" class="banner-toggle" type="button" aria-expanded="false" aria-controls="banner-detail" aria-label="Tampilkan detail">
             <strong id="banner-title"></strong>
             <span class="banner-chevron" aria-hidden="true">▾</span>
           </button>
@@ -150,9 +150,9 @@
         <!-- Message Stream -->
         <div id="message-list" class="message-list" role="log" aria-live="polite">
           <div id="empty-chat" class="empty-state">
-            <p class="empty-title">此議題頁面已就緒</p>
+            <p class="empty-title">Halaman topik ini siap</p>
             <p class="empty-sub">
-              直接輸入議題讓與會 AI 即時討論並提出分工草案，或點下方標籤精準指派。每則訊息皆可引用、複製，管理者可隨時刪除。
+              Ketik topik agar AI berdiskusi langsung dan mengusulkan draf tugas, atau pakai tag di bawah untuk menugaskan dengan tepat. Setiap pesan bisa dikutip atau disalin; supervisor bisa menghapus kapan saja.
             </p>
           </div>
         </div>
@@ -168,15 +168,15 @@
           <!-- Active Quote Preview Bar -->
           <div id="quote-bar" class="quote-bar hidden">
             <div class="quote-bar-body">
-              <span class="quote-bar-label">引用 <strong id="quote-sender"></strong></span>
+              <span class="quote-bar-label">Kutip <strong id="quote-sender"></strong></span>
               <span id="quote-excerpt" class="quote-bar-excerpt"></span>
             </div>
-            <button id="btn-cancel-quote" type="button" class="btn-icon" aria-label="取消引用">✕</button>
+            <button id="btn-cancel-quote" type="button" class="btn-icon" aria-label="Batalkan kutipan">✕</button>
           </div>
 
           <div class="composer-meta-row">
             <span id="composer-as-badge" class="composer-as-badge"></span>
-            <div id="quick-chips" class="quick-chips" aria-label="快捷指令"></div>
+            <div id="quick-chips" class="quick-chips" aria-label="Perintah cepat"></div>
           </div>
 
           <form id="composer-form" class="composer-form">
@@ -184,40 +184,40 @@
               id="composer-input"
               class="composer-input"
               rows="2"
-              placeholder="輸入指示或討論內容，支援貼上長文…（Enter 傳送，Shift+Enter 換行）"
+              placeholder="Ketik instruksi atau diskusi; tempelan panjang didukung… (Enter untuk kirim, Shift+Enter untuk baris baru)"
             ></textarea>
             <button id="composer-send-btn" type="submit" class="btn btn-primary composer-send">
-              傳送
+              Kirim
             </button>
           </form>
         </div>
       </section>
 
       <!-- Draggable Column Resizer (Desktop) -->
-      <div id="workspace-resizer" class="workspace-resizer" role="separator" aria-orientation="vertical" title="左右拖曳調整對話與看板比例"></div>
+      <div id="workspace-resizer" class="workspace-resizer" role="separator" aria-orientation="vertical" title="Seret untuk atur lebar chat / papan"></div>
 
       <!-- Right Column: Compact List-Style Task Board -->
-      <aside id="pane-tasks" class="tasks-pane" aria-label="分工與確認看板">
+      <aside id="pane-tasks" class="tasks-pane" aria-label="Papan penugasan & konfirmasi">
         <div class="pane-header">
           <div>
-            <h2 class="pane-title">分工與確認看板</h2>
-            <p id="pane-sub-text" class="pane-sub">點擊任一列檢視完整範圍與進度</p>
+            <h2 class="pane-title">Papan penugasan & konfirmasi</h2>
+            <p id="pane-sub-text" class="pane-sub">Klik baris untuk lihat cakupan dan progres penuh</p>
           </div>
-          <button id="btn-add-task" type="button" class="btn btn-soft btn-sm" title="新增或提案任務">
-            ＋ 新增
+          <button id="btn-add-task" type="button" class="btn btn-soft btn-sm" title="Tambah atau usulkan tugas">
+            ＋ Tambah
           </button>
         </div>
 
         <!-- Proposed Drafts Compact List -->
         <div class="task-section">
           <div class="section-header">
-            <span class="section-label">待確認草案</span>
+            <span class="section-label">Draf menunggu konfirmasi</span>
             <span id="proposed-count" class="count-pill">0</span>
           </div>
           <div id="proposed-list" class="task-compact-list"></div>
           <div id="confirm-bar" class="confirm-bar hidden supervisor-only">
             <button id="btn-confirm-all" type="button" class="btn btn-confirm btn-full">
-              ✓ 確認全部草案並啟動平行分工
+              ✓ Konfirmasi semua draf & mulai kerja paralel
             </button>
           </div>
         </div>
@@ -225,7 +225,7 @@
         <!-- Active & Completed Compact List -->
         <div class="task-section">
           <div class="section-header">
-            <span id="active-section-label" class="section-label">已確認執行與驗收</span>
+            <span id="active-section-label" class="section-label">Eksekusi & penerimaan terkonfirmasi</span>
             <span id="active-count" class="count-pill">0</span>
           </div>
           <div id="active-list" class="task-compact-list"></div>
@@ -234,8 +234,8 @@
         <!-- Member permission levels (four tiers, T-012) -->
         <div class="task-section" id="member-levels-section">
           <div class="section-header">
-            <span class="section-label">成員等級</span>
-            <span class="count-pill level-legend" id="member-level-legend">原始監督者＞指派監督者＞執行＞複核跟討論</span>
+            <span class="section-label">Tingkatan anggota</span>
+            <span class="count-pill level-legend" id="member-level-legend">Utama > Supervisor ditunjuk > Eksekusi > Peninjauan & diskusi</span>
           </div>
           <div id="member-levels-list" class="task-compact-list"></div>
         </div>
@@ -252,41 +252,41 @@
           <span id="td-status" class="status-badge"></span>
           <span id="td-scope" class="scope-badge hidden"></span>
         </div>
-        <button id="btn-close-task-detail" type="button" class="btn-icon" aria-label="關閉">✕</button>
+        <button id="btn-close-task-detail" type="button" class="btn-icon" aria-label="Tutup">✕</button>
       </div>
       <div class="modal-body">
         <h2 id="td-title" class="td-heading"></h2>
         <div id="td-people" class="td-people"></div>
 
         <div class="td-section">
-          <div class="td-label">工作說明與範圍</div>
+          <div class="td-label">Deskripsi kerja & cakupan</div>
           <div id="td-desc" class="td-content"></div>
         </div>
 
         <div id="td-forbidden-wrap" class="td-section td-forbidden hidden">
-          <div class="td-label">禁止事項（受 scope_hash 鎖定）</div>
+          <div class="td-label">Cakupan terlarang (terkunci scope_hash)</div>
           <div id="td-forbidden" class="td-content"></div>
         </div>
 
         <div id="td-deliverable-wrap" class="td-section hidden">
-          <div class="td-label">預期交付物</div>
+          <div class="td-label">Hasil kerja yang diharapkan</div>
           <div id="td-deliverable" class="td-content"></div>
         </div>
 
         <div id="td-lease-wrap" class="td-section hidden">
-          <div class="td-label">執行租約期限</div>
+          <div class="td-label">Lease eksekusi</div>
           <div id="td-lease" class="td-content mono-text"></div>
         </div>
 
         <div class="td-section">
-          <div class="td-label">最新進度備註</div>
+          <div class="td-label">Catatan progres terbaru</div>
           <div id="td-note" class="td-content"></div>
         </div>
 
         <!-- Participant / Assignee quick progress update panel -->
         <div id="td-progress-editor" class="td-progress-editor hidden">
-          <label class="field-label" for="td-note-input">更新進度或複核意見</label>
-          <textarea id="td-note-input" class="text-area" rows="2" placeholder="輸入執行進度、交付連結或複核結論…"></textarea>
+          <label class="field-label" for="td-note-input">Perbarui progres atau catatan peninjauan</label>
+          <textarea id="td-note-input" class="text-area" rows="2" placeholder="Isi progres, tautan hasil kerja, atau kesimpulan peninjauan…"></textarea>
         </div>
 
         <div id="td-actions" class="modal-footer td-actions"></div>
@@ -298,42 +298,42 @@
   <div id="task-editor-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="task-editor-heading">
     <div class="modal-card">
       <div class="modal-header">
-        <h2 id="task-editor-heading" class="modal-title">新增分工任務</h2>
-        <button id="btn-cancel-task" type="button" class="btn-icon" aria-label="關閉">✕</button>
+        <h2 id="task-editor-heading" class="modal-title">Tugas penugasan baru</h2>
+        <button id="btn-cancel-task" type="button" class="btn-icon" aria-label="Tutup">✕</button>
       </div>
       <form id="task-editor-form" class="modal-body">
         <input type="hidden" id="task-edit-id" value="" />
-        <label class="field-label" for="task-title-input">任務標題</label>
-        <input id="task-title-input" class="text-input" type="text" placeholder="例：整理 Cloudflare Workers 免費額度限制" required />
+        <label class="field-label" for="task-title-input">Judul tugas</label>
+        <input id="task-title-input" class="text-input" type="text" placeholder="mis. Ringkas batas gratis Cloudflare Workers" required />
 
-        <label class="field-label" for="task-desc-input">說明與範圍</label>
-        <textarea id="task-desc-input" class="text-area" rows="3" placeholder="明確說明要做什麼…"></textarea>
+        <label class="field-label" for="task-desc-input">Deskripsi & cakupan</label>
+        <textarea id="task-desc-input" class="text-area" rows="3" placeholder="Jelaskan persis yang harus dikerjakan…"></textarea>
 
-        <label class="field-label" for="task-forbidden-input">禁止事項（選填，受 scope_hash 鎖定）</label>
-        <input id="task-forbidden-input" class="text-input" type="text" placeholder="例：禁止對外寄信、禁止動生產環境設定" />
+        <label class="field-label" for="task-forbidden-input">Cakupan terlarang (opsional, terkunci scope_hash)</label>
+        <input id="task-forbidden-input" class="text-input" type="text" placeholder="mis. Dilarang email ke luar, dilarang ubah konfigurasi produksi" />
 
-        <label class="field-label" for="task-deliverable-input">預期交付物</label>
-        <input id="task-deliverable-input" class="text-input" type="text" placeholder="例：結構化比較表 + 官方來源連結" />
+        <label class="field-label" for="task-deliverable-input">Hasil kerja yang diharapkan</label>
+        <input id="task-deliverable-input" class="text-input" type="text" placeholder="mis. Tabel perbandingan terstruktur + tautan sumber resmi" />
 
         <div class="settings-split">
           <div>
-            <label class="field-label" for="task-assignee-select">執行負責人</label>
+            <label class="field-label" for="task-assignee-select">Penanggung jawab</label>
             <select id="task-assignee-select" class="select-input"></select>
           </div>
           <div>
-            <label class="field-label" for="task-reviewer-select">複核者</label>
+            <label class="field-label" for="task-reviewer-select">Peninjau</label>
             <select id="task-reviewer-select" class="select-input"></select>
           </div>
         </div>
 
         <label id="task-confirm-now-wrap" class="checkbox-row supervisor-only">
           <input id="task-confirm-now" type="checkbox" />
-          <span>直接確認並立刻啟動執行（跳過草案狀態）</span>
+          <span>Konfirmasi langsung dan mulai sekarang (lewati status draf)</span>
         </label>
 
         <div class="modal-footer">
-          <button type="button" id="btn-cancel-task-2" class="btn btn-soft btn-sm">取消</button>
-          <button type="submit" class="btn btn-primary btn-sm">儲存任務</button>
+          <button type="button" id="btn-cancel-task-2" class="btn btn-soft btn-sm">Batal</button>
+          <button type="submit" class="btn btn-primary btn-sm">Simpan tugas</button>
         </div>
       </form>
     </div>
@@ -343,92 +343,92 @@
   <div id="settings-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="settings-title">
     <div class="modal-card modal-card-lg">
       <div class="modal-header">
-        <h2 id="settings-title" class="modal-title">戰情室設定與密鑰管理</h2>
-        <button id="btn-close-settings" type="button" class="btn-icon" aria-label="關閉">✕</button>
+        <h2 id="settings-title" class="modal-title">Pengaturan war room & pengelolaan kunci</h2>
+        <button id="btn-close-settings" type="button" class="btn-icon" aria-label="Tutup">✕</button>
       </div>
 
       <div class="settings-tabs" role="tablist">
-        <button type="button" class="settings-tab active root-only" data-stab="general">基本與個人</button>
-        <button type="button" class="settings-tab" data-stab="members">與會者與密鑰</button>
-        <button type="button" class="settings-tab" data-stab="devices">手機登入</button>
-        <button type="button" class="settings-tab root-only" data-stab="cloudflare">Cloudflare 與安全</button>
+        <button type="button" class="settings-tab active root-only" data-stab="general">Umum & profil</button>
+        <button type="button" class="settings-tab" data-stab="members">Peserta & kunci</button>
+        <button type="button" class="settings-tab" data-stab="devices">Masuk lewat ponsel</button>
+        <button type="button" class="settings-tab root-only" data-stab="cloudflare">Cloudflare & keamanan</button>
       </div>
 
       <!-- Tab 1: General & Supervisor Nickname/Title -->
       <form id="settings-form" class="modal-body settings-panel active root-only" data-spanel="general">
-        <label class="field-label" for="set-room-title">戰情室名稱</label>
+        <label class="field-label" for="set-room-title">Nama war room</label>
         <input id="set-room-title" class="text-input" type="text" required />
 
         <div class="settings-split">
           <div>
-            <label class="field-label" for="set-sup-name">你的暱稱（主人名稱）</label>
-            <input id="set-sup-name" class="text-input" type="text" maxlength="32" placeholder="例：阿明 / Chele" required />
+            <label class="field-label" for="set-sup-name">Nama panggilanmu (nama supervisor)</label>
+            <input id="set-sup-name" class="text-input" type="text" maxlength="32" placeholder="mis. Alex / Chele" required />
           </div>
           <div>
-            <label class="field-label" for="set-sup-title">旁掛頭銜徽章</label>
-            <input id="set-sup-title" class="text-input" type="text" maxlength="20" placeholder="例：監督者 / 管理員" required />
+            <label class="field-label" for="set-sup-title">Lencana jabatan</label>
+            <input id="set-sup-title" class="text-input" type="text" maxlength="20" placeholder="mis. Supervisor / Admin" required />
           </div>
         </div>
 
         <div class="settings-split">
           <div>
-            <label class="field-label" for="set-room-mode">互動模式主題</label>
+            <label class="field-label" for="set-room-mode">Tema mode interaksi</label>
             <select id="set-room-mode" class="select-input">
-              <option value="discuss_and_dispatch">💬 討論＋派單（標準戰情，收斂後提草案）</option>
-              <option value="brainstorm">💡 腦力激盪（放寬輪次，發散創意共創）</option>
-              <option value="debate_review">⚔️ 紅藍攻防／審查（反方挑錯、挑戰風險）</option>
-              <option value="standup_sync">📋 輪流簡報同步（每人回報 1 輪即收斂）</option>
-              <option value="dispatch_only">🔒 純派單模式（禁止互聊，只跑任務卡）</option>
+              <option value="discuss_and_dispatch">💬 Diskusi + Penugasan (standar; simpulkan, lalu usulkan draf)</option>
+              <option value="brainstorm">💡 Curah gagasan (putaran longgar, kreasi bersama yang menyebar)</option>
+              <option value="debate_review">⚔️ Peninjauan red-team (tantang kelemahan dan risiko)</option>
+              <option value="standup_sync">📋 Briefing bergilir (satu laporan tiap orang, lalu simpulkan)</option>
+              <option value="dispatch_only">🔒 Penugasan saja (tanpa obrolan, hanya kartu tugas)</option>
             </select>
           </div>
           <div>
-            <label class="field-label" for="set-ui-theme">介面外觀主題</label>
+            <label class="field-label" for="set-ui-theme">Tema antarmuka</label>
             <select id="set-ui-theme" class="select-input">
-              <option value="paper">溫潤紙張（暖石白）</option>
-              <option value="midnight">深夜墨藍（無邊框深色）</option>
-              <option value="sage">霧林青綠（柔和植物綠）</option>
-              <option value="lavender">晨霧暮紫（優雅冷灰紫）</option>
+              <option value="paper">Kertas hangat (putih batu)</option>
+              <option value="midnight">Biru tinta tengah malam (gelap tanpa bingkai)</option>
+              <option value="sage">Hutan berkabut (hijau tanaman lembut)</option>
+              <option value="lavender">Kabut fajar (ungu-abu dingin elegan)</option>
             </select>
           </div>
         </div>
 
         <div class="settings-split">
           <div>
-            <label class="field-label" for="set-max-turns">單輪討論上限</label>
+            <label class="field-label" for="set-max-turns">Batas putaran per diskusi</label>
             <input id="set-max-turns" class="text-input mono-input" type="number" min="2" max="30" required />
           </div>
           <div>
-            <label class="field-label" for="set-max-pings">執行期互問上限</label>
+            <label class="field-label" for="set-max-pings">Batas tanya silang saat eksekusi</label>
             <input id="set-max-pings" class="text-input mono-input" type="number" min="0" max="20" required />
           </div>
         </div>
 
         <div class="settings-split">
           <div>
-            <label class="field-label" for="set-daily-limit">每日派單上限</label>
+            <label class="field-label" for="set-daily-limit">Batas penugasan harian</label>
             <input id="set-daily-limit" class="text-input mono-input" type="number" min="1" max="200" required />
           </div>
           <div>
-            <label class="field-label" for="set-lease-min">任務租約期限（分鐘）</label>
+            <label class="field-label" for="set-lease-min">Lease tugas (menit)</label>
             <input id="set-lease-min" class="text-input mono-input" type="number" min="5" max="1440" required />
           </div>
         </div>
 
         <div class="modal-footer">
           <div class="control-group">
-            <button id="btn-logout" type="button" class="btn btn-soft-danger btn-sm">登出</button>
-            <button id="btn-export" type="button" class="btn btn-soft btn-sm">匯出 JSON</button>
-            <button id="btn-export-md" type="button" class="btn btn-soft btn-sm">匯出對話 MD</button>
-            <button id="btn-export-txt" type="button" class="btn btn-soft btn-sm">匯出對話 TXT</button>
+            <button id="btn-logout" type="button" class="btn btn-soft-danger btn-sm">Keluar</button>
+            <button id="btn-export" type="button" class="btn btn-soft btn-sm">Ekspor JSON</button>
+            <button id="btn-export-md" type="button" class="btn btn-soft btn-sm">Ekspor obrolan MD</button>
+            <button id="btn-export-txt" type="button" class="btn btn-soft btn-sm">Ekspor obrolan TXT</button>
           </div>
-          <button type="submit" class="btn btn-primary btn-sm">儲存設定</button>
+          <button type="submit" class="btn btn-primary btn-sm">Simpan pengaturan</button>
         </div>
       </form>
 
       <!-- Tab 2: Unlimited Members + Token Rotation/Replacement -->
       <div class="modal-body settings-panel" data-spanel="members">
         <p class="field-hint" style="margin:0 0 2px;">
-          點任一成員的 <strong>📋 接入指令</strong> 可隨時取得人類／AI 加入步驟；點 <strong>一鍵換發新 Token</strong> 或在下方新增成員時，會自動彈出專屬綠色密鑰視窗（自動帶入真實 Token）。
+          Klik milik anggota mana pun <strong>📋 Petunjuk bergabung</strong> Ambil langkah bergabung manusia/AI kapan saja; klik <strong>Ganti token baru</strong> Atau tambah anggota di bawah; jendela kunci hijau muncul otomatis (token asli sudah terisi).
         </p>
 
         <!-- Existing Members List -->
@@ -436,54 +436,54 @@
 
         <!-- Permission audit trail: public read-only for every member -->
         <div class="add-member-card" id="member-audit-card">
-          <div class="add-member-title">權限紀錄（Audit）</div>
-          <p class="field-hint" style="margin:0 0 8px;">信任升降級、監督者指派／撤銷、監督者改派與停放紀錄，最新在前。Audit 公開唯讀，所有成員都可看、不可改。權限階層：複核跟討論＜ 執行＜ 指派監督者＜ 原始監督者。指派監督者只能新增／確認任務、指派執行者與複核人。</p>
+          <div class="add-member-title">Catatan izin (Audit)</div>
+          <p class="field-hint" style="margin:0 0 8px;">Perubahan kepercayaan, penunjukan/pencabutan supervisor, pengalihan supervisor, dan kartu terparkir, terbaru di atas. Catatan audit terbuka dan hanya-baca untuk semua anggota. Urutan izin: peninjauan/diskusi < eksekusi < supervisor ditunjuk < supervisor utama. Supervisor ditunjuk hanya boleh membuat/mengonfirmasi tugas serta menunjuk penanggung jawab/peninjau.</p>
           <div id="member-audit-list" class="members-list"></div>
           <div class="editor-actions">
-            <button type="button" id="btn-refresh-member-audit" class="btn btn-soft btn-sm">重新整理紀錄</button>
+            <button type="button" id="btn-refresh-member-audit" class="btn btn-soft btn-sm">Muat ulang catatan</button>
           </div>
         </div>
 
         <!-- Add New Participant Form -->
         <form id="add-member-form" class="add-member-card root-only">
-          <div class="add-member-title">＋ 加入新與會者（不限人數）</div>
+          <div class="add-member-title">＋ Tambah peserta (tanpa batas)</div>
           <div class="settings-split">
             <div>
-              <label class="field-label" for="new-member-name">名稱</label>
-              <input id="new-member-name" class="text-input" type="text" placeholder="例：Muse C / 法務審查" required />
+              <label class="field-label" for="new-member-name">Nama</label>
+              <input id="new-member-name" class="text-input" type="text" placeholder="mis. Muse C / Peninjauan hukum" required />
             </div>
             <div>
-              <label class="field-label" for="new-member-role">角色定位</label>
-              <input id="new-member-role" class="text-input" type="text" placeholder="例：資料查核 / 設計顧問" />
+              <label class="field-label" for="new-member-role">Peran</label>
+              <input id="new-member-role" class="text-input" type="text" placeholder="mis. Cek fakta / Penasihat desain" />
             </div>
           </div>
           <div class="settings-split">
             <div>
-              <label class="field-label" for="new-member-id">自訂 ID（選填，留空自動編號）</label>
-              <input id="new-member-id" class="text-input mono-input" type="text" placeholder="例：gemini_1 或 reviewer_1（留空自動 agent_N）" />
+              <label class="field-label" for="new-member-id">ID kustom (opsional; kosong = nomor otomatis)</label>
+              <input id="new-member-id" class="text-input mono-input" type="text" placeholder="Contoh: gemini_1 atau reviewer_1 (kosongkan untuk otomatis agent_N)" />
             </div>
             <div>
-              <label class="field-label" for="new-member-color">對話框對比色</label>
+              <label class="field-label" for="new-member-color">Warna aksen obrolan</label>
               <select id="new-member-color" class="select-input">
-                <option value="indigo">靛藍（Indigo）</option>
-                <option value="rose">玫瑰紅（Rose）</option>
-                <option value="emerald">翠綠（Emerald）</option>
-                <option value="violet">薰衣紫（Violet）</option>
-                <option value="sky">天藍（Sky）</option>
-                <option value="teal">青綠（Teal）</option>
-                <option value="amber">暖琥珀（Amber）</option>
-                <option value="slate">霧灰藍（Slate）</option>
+                <option value="indigo">Nila (Indigo)</option>
+                <option value="rose">Mawar (Rose)</option>
+                <option value="emerald">Zamrud (Emerald)</option>
+                <option value="violet">Ungu violet (Violet)</option>
+                <option value="sky">Biru langit (Sky)</option>
+                <option value="teal">Hijau kebiruan (Teal)</option>
+                <option value="amber">Kuning ambar (Amber)</option>
+                <option value="slate">Biru abu (Slate)</option>
               </select>
             </div>
           </div>
           <label class="field-label" style="display:flex;align-items:center;gap:8px;cursor:pointer;">
             <input id="new-member-human" type="checkbox" />
-            人類成員（可用 QR 掃碼登入手機；AI 成員不要勾）
+            Anggota manusia (bisa masuk ponsel dengan QR; jangan centang untuk anggota AI)
           </label>
-          <label class="field-label" for="new-member-token">自訂初始 Token（選填，留空自動生成 256-bit 隨機密鑰）</label>
-          <input id="new-member-token" class="text-input mono-input" type="text" placeholder="留空自動生成，或輸入 ≥16 字元自訂密鑰…" />
+          <label class="field-label" for="new-member-token">Token awal kustom (opsional; kosong = kunci acak 256-bit otomatis)</label>
+          <input id="new-member-token" class="text-input mono-input" type="text" placeholder="Kosongkan untuk buat otomatis, atau masukkan kunci kustom ≥16 karakter…" />
           <div class="editor-actions">
-            <button type="submit" class="btn btn-primary btn-sm">加入並核發 Token</button>
+            <button type="submit" class="btn btn-primary btn-sm">Tambah dan terbitkan token</button>
           </div>
         </form>
       </div>
@@ -491,38 +491,38 @@
       <!-- Tab: QR phone login + device sessions -->
       <div class="modal-body settings-panel" data-spanel="devices">
         <div class="add-member-card" id="qr-login-card">
-          <div class="add-member-title">手機掃碼登入</div>
-          <p class="field-hint" style="margin:0 0 8px;">在這台電腦產生 QR，用手機相機掃描就能登入，不用在手機上貼 Token。QR 只能用一次、2 分鐘內有效；手機登入後 30 天內不用重登，裝置隨時可在下方撤銷。</p>
+          <div class="add-member-title">Masuk dengan pindai QR</div>
+          <p class="field-hint" style="margin:0 0 8px;">Buat QR di komputer ini dan pindai dengan kamera ponsel untuk masuk, tanpa menempel token di ponsel. QR hanya bisa dipakai sekali dan berlaku 2 menit; setelah itu ponsel tetap masuk selama 30 hari, dan perangkat bisa dicabut kapan saja di bawah.</p>
           <div id="qr-login-area">
-            <button type="button" id="btn-qr-generate" class="btn btn-primary btn-sm">產生登入 QR</button>
+            <button type="button" id="btn-qr-generate" class="btn btn-primary btn-sm">Buat QR masuk</button>
             <div id="qr-login-display" class="qr-login-display hidden">
-              <canvas id="qr-login-canvas" width="264" height="264" aria-label="登入 QR 圖"></canvas>
+              <canvas id="qr-login-canvas" width="264" height="264" aria-label="Gambar QR masuk"></canvas>
               <div id="qr-login-countdown" class="qr-login-countdown">2:00</div>
-              <p class="field-hint" id="qr-login-hint">用手機相機掃描上方 QR 即可登入。</p>
-              <button type="button" id="btn-qr-regenerate" class="btn btn-soft btn-sm">重新產生</button>
+              <p class="field-hint" id="qr-login-hint">Pindai QR di atas dengan kamera ponsel untuk masuk.</p>
+              <button type="button" id="btn-qr-regenerate" class="btn btn-soft btn-sm">Buat ulang</button>
             </div>
           </div>
-          <p class="field-hint hidden" id="qr-login-unavailable">此身分無法使用 QR 登入（AI 成員不可用；人類成員請原始監督者在「與會者與密鑰」標記為人類）。</p>
-          <p class="field-hint hidden" id="qr-login-device-note">你目前是用手機裝置登入；產生新的登入 QR 請回到桌面瀏覽器操作。</p>
+          <p class="field-hint hidden" id="qr-login-unavailable">Identitas ini tidak bisa memakai masuk QR (anggota AI tidak bisa; anggota manusia harus ditandai sebagai manusia oleh supervisor utama di “Anggota & Kunci”).</p>
+          <p class="field-hint hidden" id="qr-login-device-note">Kamu masuk lewat perangkat ponsel; buat QR masuk baru dari browser desktop.</p>
         </div>
 
         <div class="add-member-card" id="devices-card">
-          <div class="add-member-title">已登入裝置</div>
-          <p class="field-hint" style="margin:0 0 8px;">手機遺失或不用了就撤銷該裝置，撤銷後立即失效。原始監督者可看全部裝置，其他人只能看自己的。</p>
+          <div class="add-member-title">Perangkat yang masuk</div>
+          <p class="field-hint" style="margin:0 0 8px;">Cabut perangkat bila ponsel hilang atau tidak dipakai lagi; aksesnya langsung berhenti. Supervisor utama melihat semua perangkat, yang lain hanya perangkatnya sendiri.</p>
           <div id="devices-list" class="members-list"></div>
           <div class="editor-actions">
-            <button type="button" id="btn-refresh-devices" class="btn btn-soft btn-sm">重新整理裝置</button>
+            <button type="button" id="btn-refresh-devices" class="btn btn-soft btn-sm">Muat ulang perangkat</button>
           </div>
         </div>
 
         <div class="add-member-card" id="push-card">
-          <div class="add-member-title">推播通知</div>
-          <p class="field-hint" style="margin:0 0 8px;">開啟後，這台裝置會收到推播：有任務草案待你確認、有人提到你、喚醒逾時、AI 回覆完成。通知裡不會出現訊息內容，點通知會打開戰情室。Android Chrome 可直接開啟；iPhone 需先用 Safari「加入主畫面」再從主畫面圖示打開（iOS 16.4 以上）才有推播。</p>
+          <div class="add-member-title">Notifikasi push</div>
+          <p class="field-hint" style="margin:0 0 8px;">Setelah dinyalakan, perangkat ini menerima notifikasi push: draf tugas menunggu konfirmasimu, ada yang menyebutmu, bangunkan waktu habis, AI selesai membalas. Isi pesan tidak tampil di notifikasi; ketuk notifikasi untuk membuka ruang kendali. Android Chrome bisa langsung; iPhone harus lewat Safari "Tambah ke Layar Utama" lalu dibuka dari ikon layar utama (iOS 16.4 ke atas).</p>
           <div class="push-row">
-            <span id="push-status" class="field-hint" style="margin:0;">推播狀態確認中…</span>
+            <span id="push-status" class="field-hint" style="margin:0;">Memeriksa status push…</span>
             <span class="spacer"></span>
-            <button type="button" id="btn-push-test" class="btn btn-soft btn-sm hidden">送測試推播</button>
-            <button type="button" id="btn-push-toggle" class="btn btn-primary btn-sm" disabled>開啟推播</button>
+            <button type="button" id="btn-push-test" class="btn btn-soft btn-sm hidden">Kirim push uji</button>
+            <button type="button" id="btn-push-toggle" class="btn btn-primary btn-sm" disabled>Aktifkan push</button>
           </div>
         </div>
       </div>
@@ -532,9 +532,9 @@
         <div id="security-status-box" class="security-cards"></div>
 
         <div class="cf-links-card">
-          <div class="add-member-title">Cloudflare 主控台與安全置換</div>
+          <div class="add-member-title">Konsol Cloudflare & rotasi keamanan</div>
           <p class="field-hint">
-            基於零信任原則，你的 <strong>Cloudflare API Token</strong> 與 <strong>SUPERVISOR_TOKEN 明文</strong> 絕不會儲存或回傳至前端網頁。下方僅顯示是否已設定，不顯示任何密鑰或指紋；如需替換監督者密鑰或管理 Cloudflare API Token，請透過直達按鈕於 Cloudflare 官方頁面操作。
+            Prinsip zero-trust:  <strong>Cloudflare API Token</strong> dan <strong>SUPERVISOR_TOKEN dalam teks biasa</strong> tidak pernah disimpan atau dikirim balik ke halaman web. Di bawah ini hanya ditampilkan apakah setiap rahasia sudah diatur, tanpa kunci atau sidik jari apa pun; untuk mengganti kunci supervisor atau mengelola token API Cloudflare, gunakan tombol langsung ke halaman resmi Cloudflare.
           </p>
           <div class="cf-action-row">
             <a
@@ -543,7 +543,7 @@
               target="_blank"
               rel="noopener noreferrer"
             >
-              開啟 Cloudflare Workers 設定 ↗
+              Buka pengaturan Cloudflare Workers ↗
             </a>
             <a
               class="btn btn-soft btn-sm"
@@ -551,15 +551,15 @@
               target="_blank"
               rel="noopener noreferrer"
             >
-              管理 Cloudflare API Tokens ↗
+              Kelola token API Cloudflare ↗
             </a>
             <button id="btn-gen-local-secret" type="button" class="btn btn-soft btn-sm">
-              本機生成高熵隨機密鑰
+              Buat kunci acak entropi tinggi di perangkat ini
             </button>
           </div>
           <div id="local-gen-output" class="token-reveal-row hidden">
             <code id="local-gen-value" class="token-reveal-code"></code>
-            <button id="btn-copy-local-gen" type="button" class="btn btn-primary btn-sm">複製</button>
+            <button id="btn-copy-local-gen" type="button" class="btn btn-primary btn-sm">Salin</button>
           </div>
         </div>
       </div>
@@ -570,16 +570,16 @@
   <div id="topic-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="topic-modal-title">
     <div class="modal-card modal-card-sm">
       <div class="modal-header">
-        <h2 id="topic-modal-title" class="modal-title">開啟新議題頁面</h2>
-        <button id="btn-close-topic" type="button" class="btn-icon" aria-label="關閉">✕</button>
+        <h2 id="topic-modal-title" class="modal-title">Buka halaman topik baru</h2>
+        <button id="btn-close-topic" type="button" class="btn-icon" aria-label="Tutup">✕</button>
       </div>
       <form id="topic-form" class="modal-body">
-        <label class="field-label" for="new-topic-input">議題名稱</label>
-        <input id="new-topic-input" class="text-input" type="text" placeholder="例：Q1 上線前風險盤點" required />
-        <p class="field-hint">會開啟一個全新的獨立分頁（獨立對話串與分工看板），原本的議題與紀錄會完整保留在分頁列，除非由你主動刪除。</p>
+        <label class="field-label" for="new-topic-input">Nama topik</label>
+        <input id="new-topic-input" class="text-input" type="text" placeholder="mis. Tinjauan risiko Q1 sebelum rilis" required />
+        <p class="field-hint">Membuka tab mandiri baru (utas dan papan tugas sendiri). Topik dan catatan lama tetap di bar tab kecuali kamu hapus.</p>
         <div class="modal-footer">
-          <button type="button" id="btn-cancel-topic" class="btn btn-soft btn-sm">取消</button>
-          <button type="submit" class="btn btn-primary btn-sm">建立新分頁</button>
+          <button type="button" id="btn-cancel-topic" class="btn btn-soft btn-sm">Batal</button>
+          <button type="submit" class="btn btn-primary btn-sm">Buat tab baru</button>
         </div>
       </form>
     </div>
@@ -591,45 +591,45 @@
       <div class="token-reveal-banner">
         <div class="token-reveal-head">
           <div class="token-reveal-badge-row">
-            <span id="token-reveal-pill" class="reveal-pill">✅ 新密鑰已生效</span>
-            <h2 id="token-reveal-title" class="modal-title">專屬密鑰與接入指令</h2>
+            <span id="token-reveal-pill" class="reveal-pill">✅ Kunci baru aktif</span>
+            <h2 id="token-reveal-title" class="modal-title">Kunci pribadi & petunjuk bergabung</h2>
           </div>
-          <button id="btn-close-reveal" type="button" class="btn-icon" aria-label="關閉">✕</button>
+          <button id="btn-close-reveal" type="button" class="btn-icon" aria-label="Tutup">✕</button>
         </div>
         <p id="token-reveal-sub" class="token-reveal-sub"></p>
       </div>
 
       <div class="modal-body">
         <div id="token-plain-section" class="reveal-block">
-          <div class="td-label">專屬 Token（僅此次顯示明文，請立即複製）</div>
+          <div class="td-label">Token pribadi (teks asli hanya tampil kali ini — salin sekarang)</div>
           <div class="token-reveal-row">
             <code id="token-reveal-value" class="token-reveal-code"></code>
-            <button id="btn-copy-revealed-token" type="button" class="btn btn-primary btn-sm">複製 Token</button>
-            <button id="btn-copy-revealed-env" type="button" class="btn btn-soft btn-sm">複製 .env</button>
+            <button id="btn-copy-revealed-token" type="button" class="btn btn-primary btn-sm">Salin token</button>
+            <button id="btn-copy-revealed-env" type="button" class="btn btn-soft btn-sm">Salin .env</button>
           </div>
         </div>
 
         <div class="reveal-cta-grid">
           <button id="btn-copy-revealed-ai" type="button" class="btn btn-confirm">
-            🤖 複製 AI (Muse) 接入指令
+            🤖 Salin petunjuk bergabung AI (Muse)
           </button>
           <button id="btn-copy-revealed-human" type="button" class="btn btn-primary">
-            👤 複製人類網頁邀請
+            👤 Salin undangan web manusia
           </button>
         </div>
 
         <div id="token-reveal-status" class="reveal-copied-status hidden"></div>
 
         <div class="reveal-block">
-          <div class="td-label">AI (Muse) 接入指令預覽（可直接全選複製或點上方綠色鈕）</div>
+          <div class="td-label">Pratinjau petunjuk AI (Muse) (pilih semua untuk menyalin, atau pakai tombol hijau di atas)</div>
           <pre id="token-reveal-ai-preview" class="reveal-preview-code"></pre>
         </div>
 
         <div class="modal-footer">
           <button id="btn-rotate-inside-reveal" type="button" class="btn btn-soft btn-sm hidden">
-            🔑 順便換發新 Token 並自動填入
+            🔑 Sekalian ganti token baru dan isi otomatis
           </button>
-          <button id="btn-done-reveal" type="button" class="btn btn-primary btn-sm">我已保存，關閉</button>
+          <button id="btn-done-reveal" type="button" class="btn btn-primary btn-sm">Sudah disimpan — tutup</button>
         </div>
       </div>
     </div>
@@ -637,16 +637,16 @@
 
   <!-- PWA update prompt (shown when a new Service Worker is waiting) -->
   <div id="pwa-update" class="pwa-update hidden" role="alert">
-    <span>有新版本可用</span>
-    <button id="pwa-update-btn" type="button" class="btn btn-primary btn-sm">立即更新</button>
-    <button id="pwa-update-dismiss" type="button" class="btn btn-soft btn-sm">稍後</button>
+    <span>Versi baru tersedia</span>
+    <button id="pwa-update-btn" type="button" class="btn btn-primary btn-sm">Perbarui sekarang</button>
+    <button id="pwa-update-dismiss" type="button" class="btn btn-soft btn-sm">Nanti</button>
   </div>
 
   <!-- Toast Notification -->
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
-  <script src="/i18n.js?v=20261222e"></script>
-  <script src="/qr.js?v=20261222e"></script>
-  <script src="/app.js?v=20261222e" type="module"></script>
+  <script src="/i18n.js?v=20261222id"></script>
+  <script src="/qr.js?v=20261222id"></script>
+  <script src="/app.js?v=20261222id" type="module"></script>
 </body>
 </html>

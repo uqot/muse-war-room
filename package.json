@@ -16,13 +16,13 @@
   "cloudflare": {
     "bindings": {
       "SUPERVISOR_TOKEN": {
-        "description": "【必填】管理員密碼：用密碼管理器產生 24 字元以上隨機字串並存好（登入戰情室用）。不要自己想、不要用生日。"
+        "description": "【Wajib】Kata sandi admin: buat string acak 24 karakter atau lebih dengan pengelola kata sandi dan simpan baik-baik (untuk login ruang kendali). Jangan mengarang sendiri, jangan pakai tanggal lahir."
       },
       "MUSE_A_TOKEN": {
-        "description": "【隨便填】Muse A 初始密鑰：任意 16 字元以上亂數即可，進站後可在「⚙ 設定 → 與會者與密鑰」一鍵換發。"
+        "description": "【Isi bebas】Kunci awal Muse A: angka acak apa pun 16 karakter atau lebih cukup, setelah masuk situs bisa diganti sekali klik di “⚙ Pengaturan → Peserta dan kunci”."
       },
       "MUSE_B_TOKEN": {
-        "description": "【隨便填】Muse B 初始密鑰：任意 16 字元以上亂數即可，進站後可在「⚙ 設定 → 與會者與密鑰」一鍵換發。"
+        "description": "【Isi bebas】Kunci awal Muse B: angka acak apa pun 16 karakter atau lebih cukup, setelah masuk situs bisa diganti sekali klik di “⚙ Pengaturan → Peserta dan kunci”."
       }
     }
   },

@@ -150,10 +150,9 @@ export function detectMentionTarget(
   const lower = content.toLowerCase();
 
   const mentionsAll =
-    /@(all|both|everyone|兩位|大家|全員)\b/i.test(content) ||
-    content.includes('@兩位') ||
-    content.includes('@大家') ||
-    content.includes('@全員');
+    /@(all|both|everyone|semua|berdua)\b/i.test(content) ||
+    content.includes('@berdua') ||
+    content.includes('@semua');
   if (mentionsAll) return 'all';
 
   const matchedAgents: AgentId[] = [];
@@ -180,8 +179,7 @@ export function detectMentionTarget(
   const supLower = supervisorName.toLowerCase().trim();
   if (
     lower.includes('@supervisor') ||
-    content.includes('@監督者') ||
-    content.includes('@管理員') ||
+    content.includes('@admin') ||
     (supLower.length > 0 && lower.includes(`@${supLower}`))
   ) {
     return 'supervisor';
